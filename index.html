@@ -20,7 +20,7 @@
                 <h3>BANANA HUB</h3>
                 <p class="descricao">Script Premium</p>
                 <p class="preco">R$ 20,00</p>
-                <p> lifetime</p>
+                <p>lifetime</p>
                 <button onclick="selecionarProduto('BANANA HUB', 25)" class="botao-comprar">COMPRAR AGORA</button>
             </div>
 
@@ -28,7 +28,7 @@
                 <h3>MARU HUB</h3>
                 <p class="descricao">Script Premium</p>
                 <p class="preco">R$ 15,00</p>
-                <p>Licença Permanente</p>
+                <p>lifetime</p>
                 <button onclick="selecionarProduto('MARU HUB', 15)" class="botao-comprar">COMPRAR AGORA</button>
             </div>
 
@@ -36,9 +36,8 @@
 
         <div id="areaPedido" class="area-pedido oculto">
             <h2>Finalizar Pedido</h2>
-            <form id="formPedido" action="https://formspree.io/f/xljbkwoz" method="POST">
-                <input type="hidden" name="produto" id="campoProduto">
-                <input type="hidden" name="valor" id="campoValor">
+            <form id="formPedido" action="https://formspree.io/f/xljbkwoz" method="POST" target="_blank" onsubmit="mostrarTelaPix()">
+                
 
                 <label>Seu Nome:</label>
                 <input type="text" name="nome" required>
