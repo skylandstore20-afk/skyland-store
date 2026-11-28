@@ -10,13 +10,13 @@ function selecionarProduto(nomeProduto, valorProduto){
     document.getElementById("areaPix").classList.add("oculto");
 }
 
-document.getElementById("formPedido").addEventListener("submit", function(){
+function mostrarTelaPix(){
     setTimeout(function(){
         document.getElementById("textoProduto").innerText = "Produto: " + produtoEscolhido;
         document.getElementById("textoValor").innerText = "Valor: R$ " + valorEscolhido + ",00";
         document.getElementById("areaPix").classList.remove("oculto");
-    }, 800);
-})
+    }, 700);
+}
 
 function copiarPix(){
     let textoPix = document.getElementById("codigoPix");
