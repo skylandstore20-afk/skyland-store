@@ -9,7 +9,7 @@
 <body>
     <header class="cabecalho">
         <h1>SKYLAND STORE</h1>
-        <p>Scripts Premium SkyLand Discord!</p>
+        <p>Scripts Premium Sky Land Discord!</p>
     </header>
 
     <main class="container">
@@ -17,6 +17,7 @@
         <div class="grade-produtos">
 
             <div class="card-produto">
+                <img src="bananahub.png" alt="Banana Hub" class="imagem-produto">
                 <h3>BANANA HUB</h3>
                 <p class="descricao">Script Premium</p>
                 <p class="preco">R$ 20,00</p>
@@ -25,6 +26,7 @@
             </div>
 
             <div class="card-produto">
+                <img src="maruhub.png" alt="Maru Hub" class="imagem-produto">
                 <h3>MARU HUB</h3>
                 <p class="descricao">Script Premium</p>
                 <p class="preco">R$ 15,00</p>
@@ -37,13 +39,17 @@
         <div id="areaPedido" class="area-pedido oculto">
             <h2>Finalizar Pedido</h2>
             <form id="formPedido" action="https://formspree.io/f/xljbkwoz" method="POST" target="_blank" onsubmit="mostrarTelaPix()">
-                
+                <input type="hidden" name="produto" id="campoProduto">
+                <input type="hidden" name="valor" id="campoValor">
 
                 <label>Seu Nome:</label>
                 <input type="text" name="nome" required>
 
-                <label>Seu E-mail:</label>
+                <label>Seu E‑mail:</label>
                 <input type="email" name="email" required>
+
+                <label>Seu WhatsApp:</label>
+                <input type="text" name="whatsapp" required>
 
                 <button type="submit" class="botao-enviar-pedido">ENVIAR PEDIDO</button>
             </form>
@@ -55,9 +61,11 @@
             <p id="textoValor"></p>
             <p style="color:#ffdd00; font-weight:bold;">⚠️ PAGUE EXATAMENTE O VALOR ACIMA! NÃO PAGUE VALOR DIFERENTE, SEU PEDIDO NÃO SERÁ VALIDADO!</p>
             <p><strong>Código PIX copia e cola:</strong></p>
-            <textarea readonly id="codigoPix">00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334745606163047E45</textarea>
-            
+            <textarea readonly id="codigoPix">COLE AQUI O SEU CÓDIGO PIX COMPLETO!</textarea>
+            <button onclick="copiarPix()" class="botao-copiar">COPIAR CÓDIGO PIX</button>
+        </div>
+    </main>
+
     <script src="script.js"></script>
 </body>
-        </html>
-          
+</html>
