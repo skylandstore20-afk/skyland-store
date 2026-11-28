@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyLand Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <h1>SKYLAND STORE</h1>
+        <p>Scripts Premium de qualidade!</p>
+    </header>
+
+    <main class="container">
+        <h2>Nossos Produtos</h2>
+        <div class="grade-produtos">
+
+            <div class="card-produto">
+                <h3>BANANA HUB</h3>
+                <p class="descricao">Script Premium</p>
+                <p class="preco">R$ 25,00</p>
+                <p>Licença Permanente</p>
+                <button onclick="selecionarProduto('BANANA HUB', 25)" class="botao-comprar">COMPRAR AGORA</button>
+            </div>
+
+            <div class="card-produto">
+                <h3>MARU HUB</h3>
+                <p class="descricao">Script Premium</p>
+                <p class="preco">R$ 15,00</p>
+                <p>Licença Permanente</p>
+                <button onclick="selecionarProduto('MARU HUB', 15)" class="botao-comprar">COMPRAR AGORA</button>
+            </div>
+
+        </div>
+
+        <div id="areaPedido" class="area-pedido oculto">
+            <h2>Finalizar Pedido</h2>
+            <form id="formPedido" action="COLE_AQUI_O_SEU_LINK_DO_FORMSPREE" method="POST">
+                <input type="hidden" name="produto" id="campoProduto">
+                <input type="hidden" name="valor" id="campoValor">
+
+                <label>Seu Nome:</label>
+                <input type="text" name="nome" required>
+
+                <label>Seu E-mail:</label>
+                <input type="email" name="email" required>
+
+                <label>Seu WhatsApp:</label>
+                <input type="text" name="whatsapp" required>
+
+                <button type="submit" class="botao-enviar-pedido">ENVIAR PEDIDO</button>
+            </form>
+        </div>
+
+        <div id="areaPix" class="area-pix oculto">
+            <h2>PAGAMENTO PIX</h2>
+            <p id="textoProduto"></p>
+            <p id="textoValor"></p>
+            <p><strong>Chave PIX (VOCÊ VAI EDITAR ESSA PARTE DEPOIS!)</strong></p>
+            <textarea readonly id="codigoPix">COLE AQUI O SEU CÓDIGO PIX COPIA E COLA</textarea>
+            <button onclick="copiarPix()" class="botao-copiar">COPIAR CÓDIGO PIX</button>
+            <p>✅ Após o pagamento nos avise pelo WhatsApp que já iremos confirmar a transferência e liberar o seu produto!</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
