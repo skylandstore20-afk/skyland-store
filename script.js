@@ -9,7 +9,7 @@ const PIX_KEY = "1d0731dc-1185-491f-a150-0f6b5464c1cd";
 const products = {
   banana: {
     id: "banana",
-    name: "BANANA HUB",
+    name: "BANANA CAT HUB",
     price: 20
   },
 
