@@ -1,96 +1,178 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkyLand Store</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <title>SkyLand Store | Scripts Premium</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="cabecalho">
-        <h1>SKYLAND STORE</h1>
-        <p>Scripts Premium SkyLand Discord!</p>
-        <nav>
-            <a href="index.html">Página Inicial</a>
-            <a href="termos.html">Termos de Serviço</a>
-            <a href="reembolso.html">Política de Reembolso</a>
-            <a href="privacidade.html">Política de Privacidade</a>
-            <a href="pedidos.html">Meus Pedidos</a>
-        </nav>
-    </header>
 
-    <main class="container">
-        <section class="aviso-importante">
-            <h3>⚠️ AVISO IMPORTANTE ANTES DE COMPRAR</h3>
-            <p>Ao realizar a compra você concorda com todos os nossos termos de serviço! Confira as nossas regras de reembolso de até 24 horas e os riscos inerentes aos produtos adquiridos.</p>
-        </section>
+<header class="header">
+  <a href="index.html" class="logo">SKYLAND<span>STORE</span></a>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="pedidos.html">Meus pedidos</a>
+    <a href="termos.html">Termos</a>
+  </nav>
+  <button class="cart-button" onclick="abrirCarrinho()">
+    🛒 <span id="cartCount">0</span>
+  </button>
+</header>
 
-        <h2>Nossos Produtos</h2>
-        <div class="grade-produtos">
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">✦ SKYLAND PREMIUM STORE</span>
+      <h1>O próximo nível<br>começa <span>aqui.</span></h1>
+      <p>Scripts premium, pagamento PIX e entrega automática.</p>
+      <a href="#produtos" class="primary-button">Explorar produtos</a>
+    </div>
+    <div class="hero-image">
+      <img src="banner.jpg" alt="Banner SkyLand Store"
+           onerror="this.style.display='none'">
+    </div>
+  </section>
 
-            <div class="card-produto">
-                <img src="bananahub.jpg" alt="banana hub" class="imagem-produto">
-                <h3>BANANA HUB</h3>
-                <p class="descricao">Script Premium</p>
-                <p class="preco">R$ 20,00</p>
-                <p>lifetime</p>
-                <button onclick="selecionarProduto('BANANA HUB', 20)" class="botao-comprar">COMPRAR AGORA</button>
-            </div>
+  <section class="benefits">
+    <div>⚡ <strong>Entrega automática</strong></div>
+    <div>🔒 <strong>Pagamento seguro</strong></div>
+    <div>💎 <strong>Scripts premium</strong></div>
+  </section>
 
-            <div class="card-produto">
-                <img src="maruhub.jpg" alt="maru Hub" class="imagem-produto">
-                <h3>MARU HUB</h3>
-                <p class="descricao">Script Premium</p>
-                <p class="preco">R$ 15,00</p>
-                <p>lifetime</p>
-                <button onclick="selecionarProduto('MARU HUB', 15)" class="botao-comprar">COMPRAR AGORA</button>
-            </div>
+  <section id="produtos" class="products-section">
+    <span class="tag">NOSSA COLEÇÃO</span>
+    <h2>Produtos disponíveis</h2>
+    <p class="section-description">Escolha seu script favorito.</p>
 
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-image">
+          <img src="bananahub.jpg" alt="Banana Hub">
         </div>
-
-        <div id="areaPedido" class="area-pedido oculto">
-            <h2>Finalizar Pedido</h2>
-            <form id="formPedido" onsubmit="return enviarFormulario(event)">
-                <input type="hidden" name="produto" id="campoProduto">
-                <input type="hidden" name="valor" id="campoValor">
-
-                <label>Seu Nome:</label>
-                <input type="text" name="nome" required>
-
-                <label>Seu E‑mail:</label>
-                <input type="email" name="email" required>
-
-                <label>Seu Usuário do Discord:</label>
-                <input type="text" name="discord" required>
-
-                <div style="margin:15px 0;">
-                    <input type="checkbox" id="aceitarTermos" required>
-                    <label for="aceitarTermos">Eu li e concordo com os <a href="termos.html" target="_blank">Termos de Serviço</a>, <a href="reembolso.html" target="_blank">Política de Reembolso</a> e <a href="privacidade.html" target="_blank">Política de Privacidade</a></label>
-                </div>
-
-                <button type="submit" class="botao-enviar-pedido">ENVIAR PEDIDO</button>
-            </form>
+        <div class="product-info">
+          <span class="product-label">PREMIUM</span>
+          <h3>BANANA HUB</h3>
+          <p>Script Premium Lifetime.</p>
+          <div class="product-bottom">
+            <strong>R$ 20,00</strong>
+            <button onclick="adicionarCarrinho('banana')">Comprar</button>
+          </div>
         </div>
+      </article>
 
-        <div id="areaPix" class="area-pix oculto">
-            <h2>PAGAMENTO PIX</h2>
-            <p id="textoProduto"></p>
-            <p id="textoValor"></p>
-            <p style="color:#ffdd00; font-weight:bold;">⚠️ PAGUE EXATAMENTE O VALOR ACIMA! NÃO PAGUE VALOR DIFERENTE, SEU PEDIDO NÃO SERÁ VALIDADO!</p>
-            <p><strong>Código PIX copia e cola:</strong></p>
-            <textarea readonly id="codigoPix">00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr38452333477618346304D62D</textarea>
-            <button onclick="copiarPix()" class="botao-copiar">COPIAR CÓDIGO PIX</button>
+      <article class="product-card">
+        <div class="product-image">
+          <img src="maruhub.jpg" alt="Maru Hub">
         </div>
-    </main>
+        <div class="product-info">
+          <span class="product-label">PREMIUM</span>
+          <h3>MARU HUB</h3>
+          <p>Script Premium Lifetime.</p>
+          <div class="product-bottom">
+            <strong>R$ 15,00</strong>
+            <button onclick="adicionarCarrinho('maru')">Comprar</button>
+          </div>
+        </div>
+      </article>
 
-    <footer class="rodape">
-        <p>© 2026 SkyLand Store | Todos os direitos reservados</p>
-        <a href="termos.html">Termos de Serviço</a> |
-        <a href="reembolso.html">Política de Reembolso</a> |
-        <a href="privacidade.html">Política de Privacidade</a> |
-        <a href="pedidos.html">Meus Pedidos</a>
-    </footer>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section class="notice">
+    <h3>⚠️ Antes de comprar</h3>
+    <p>Confira os termos de serviço, política de reembolso e compatibilidade do produto antes de concluir seu pedido.</p>
+    <a href="termos.html">Consultar termos</a>
+  </section>
+</main>
+
+<!-- CARRINHO -->
+<div id="cartOverlay" class="overlay" onclick="fecharCarrinho()"></div>
+
+<aside id="cartPanel" class="cart-panel">
+  <div class="cart-header">
+    <h2>Seu carrinho</h2>
+    <button onclick="fecharCarrinho()">✕</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-footer">
+    <div class="total">
+      <span>Total</span>
+      <strong id="cartTotal">R$ 0,00</strong>
+    </div>
+    <button class="primary-button full" onclick="irCheckout()">
+      Finalizar compra
+    </button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="fecharCheckout()">✕</button>
+    <h2>Finalizar pedido</h2>
+    <p>Informe seus dados para continuar.</p>
+
+    <form id="checkoutForm">
+      <label>Seu nome</label>
+      <input name="name" required maxlength="80" placeholder="Seu nome">
+
+      <label>E-mail</label>
+      <input name="email" type="email" required placeholder="seu@email.com">
+
+      <label>Usuário do Discord</label>
+      <input name="discord" required maxlength="80" placeholder="Seu Discord">
+
+      <label class="terms-check">
+        <input type="checkbox" required>
+        Aceito os <a href="termos.html" target="_blank">termos de serviço</a>.
+      </label>
+
+      <button type="submit" class="primary-button full">
+        Gerar PIX
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="payment" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="fecharPagamento()">✕</button>
+    <span class="tag">PAGAMENTO PIX</span>
+    <h2>Finalize seu pedido</h2>
+    <p id="paymentDescription"></p>
+
+    <div id="paymentStatus" class="payment-status">
+      Aguardando pagamento...
+    </div>
+
+    <img id="pixQr" class="pix-qr" alt="QR Code PIX" hidden>
+
+    <label>00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334794368163047465</label>
+    <textarea id="pixCode" readonly></textarea>
+
+    <button class="primary-button full" onclick="copiarPix()">
+      Copiar código PIX
+    </button>
+
+    <p class="small-text">
+      Sua chave será liberada automaticamente após a confirmação do pagamento.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <a class="logo" href="index.html">SKYLAND<span>STORE</span></a>
+  <p>© 2026 SkyLand Store. Todos os direitos reservados.</p>
+  <a href="privacidade.html">Privacidade</a>
+  <a href="reembolso.html">Reembolso</a>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
