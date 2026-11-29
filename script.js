@@ -1,10 +1,12 @@
 let carrinho = [];
 const produtos = {
   banana: {
+    id: "banana",
     nome: "BANANA CAT HUB",
     preco: 20
   },
   maru: {
+    id: "maru",
     nome: "MARU HUB",
     preco: 15
   }
@@ -17,13 +19,24 @@ function adicionarCarrinho(idProduto) {
   abrirCarrinho();
 }
 
-// ATUALIZAR VALOR E LISTA DO CARRINHO
+// FUNÇÃO REMOVER ITEM DO CARRINHO
+function removerItem(indice) {
+  carrinho.splice(indice, 1);
+  atualizarCarrinho();
+}
+
+// ATUALIZAR CARRINHO COMPLETO (AGORA TEM BOTÃO DE REMOVER!)
 function atualizarCarrinho() {
   let textoItens = "";
   let valorTotal = 0;
 
-  carrinho.forEach((item) => {
-    textoItens += `<p>✅ ${item.nome} - R$ ${item.preco.toFixed(2).replace(".",",")}</p>`;
+  carrinho.forEach((item, indice) => {
+    textoItens += `
+    <div style="background:#19223b; padding:12px; border-radius:10px; margin:8px 0;">
+      <p>${item.nome} - R$ ${item.preco.toFixed(2).replace(".",",")}</p>
+      <button onclick="removerItem(${indice})" style="background:#e74c3c; border:none; color:white; padding:6px 10px; border-radius:6px; margin-top:5px;">🗑️ Remover</button>
+    </div>
+    `;
     valorTotal = valorTotal + item.preco;
   });
 
@@ -48,7 +61,7 @@ function fecharCarrinho(){
   document.getElementById("cartPanel").style.transform = "translateX(105%)";
 }
 
-// IR PARA CHECKOUT
+// IR PARA CHECKOUT (ESSE ERA O QUE ESTAVA QUEBRADO!)
 function irCheckout(){
   if(carrinho.length === 0){
     alert("Adicione algum produto primeiro!");
