@@ -811,3 +811,378 @@ button {
   }
   }
   
+/* =========================================
+SKYLAND STORE - ANIMATIONS UPGRADE
+Efeitos extras sem mudar a interface
+========================================= */
+
+/* Brilho ambiente no fundo */
+body {
+background-image:
+radial-gradient(ellipse at 10% 20%, #7438c51a, transparent 35%),
+radial-gradient(ellipse at 90% 70%, #315bff12, transparent 35%);
+}
+
+/* Cabeçalho mais elegante */
+.header {
+transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.header:hover {
+background: rgba(8, 11, 22, 0.98);
+border-bottom-color: #b37bff55;
+}
+
+/* Animação dos links */
+.nav a {
+position: relative;
+}
+
+.nav a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -7px;
+width: 0;
+height: 2px;
+background: linear-gradient(90deg, #b37bff, #438bff);
+transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+width: 100%;
+}
+
+/* Botões com brilho neon */
+.primary-button,
+.cart-button {
+position: relative;
+overflow: hidden;
+isolation: isolate;
+}
+
+.primary-button::before,
+.cart-button::before {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 70%;
+height: 100%;
+background: linear-gradient(
+110deg,
+transparent,
+#ffffff55,
+transparent
+);
+transform: skewX(-20deg);
+transition: left 0.6s ease;
+z-index: -1;
+}
+
+.primary-button:hover::before,
+.cart-button:hover::before {
+left: 150%;
+}
+
+.primary-button:hover,
+.cart-button:hover {
+box-shadow:
+0 0 12px #b37bff66,
+0 0 30px #8247e544;
+}
+
+/* Hero com movimento suave */
+.hero {
+background-size: 150% 150%;
+animation: heroBackground 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroBackground {
+from {
+background-position: 0% 50%;
+}
+
+to {
+background-position: 100% 50%;
+}
+}
+
+.hero h1 {
+animation: titleEntrance 0.9s ease both;
+}
+
+.hero-content > p {
+animation: fadeIn 1.2s ease both;
+}
+
+.hero-features {
+animation: fadeIn 1.5s ease both;
+}
+
+@keyframes titleEntrance {
+from {
+opacity: 0;
+transform: translateY(25px);
+filter: blur(5px);
+}
+
+to {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+}
+
+/* Tags com brilho */
+.tag {
+box-shadow: 0 0 15px #b37bff15;
+transition: 0.3s ease;
+}
+
+.tag:hover {
+box-shadow: 0 0 22px #b37bff55;
+border-color: #b37bff;
+transform: translateY(-3px);
+}
+
+/* Títulos das seções */
+.section-heading h2 {
+transition: text-shadow 0.3s ease;
+}
+
+.section-heading:hover h2 {
+text-shadow: 0 0 20px #b37bff66;
+}
+
+/* Cards de produtos */
+.product-card {
+position: relative;
+transform: translateY(0);
+box-shadow: 0 8px 25px #00000020;
+}
+
+.product-card::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+padding: 1px;
+background: linear-gradient(
+135deg,
+transparent,
+#b37bff88,
+#438bff66,
+transparent
+);
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.35s ease;
+}
+
+.product-card:hover::before {
+opacity: 1;
+}
+
+.product-card:hover {
+box-shadow:
+0 15px 40px #00000055,
+0 0 25px #8247e533;
+}
+
+.product-image img {
+filter: saturate(1.05);
+}
+
+.product-card:hover .product-image img {
+filter: saturate(1.25);
+}
+
+/* Preços */
+.product-bottom strong {
+text-shadow: 0 0 15px #b37bff44;
+transition: 0.3s ease;
+}
+
+.product-card:hover .product-bottom strong {
+text-shadow: 0 0 22px #b37bff99;
+}
+
+/* Termos e suporte */
+.terms-box,
+.support-box {
+box-shadow: 0 10px 35px #00000020;
+transition:
+border-color 0.3s ease,
+box-shadow 0.3s ease,
+transform 0.3s ease;
+}
+
+.terms-box:hover,
+.support-box:hover {
+border-color: #b37bff44;
+box-shadow: 0 15px 40px #8247e522;
+}
+
+.term-item {
+transition: padding-left 0.3s ease;
+}
+
+.term-item:hover {
+padding-left: 10px;
+}
+
+.support-icon {
+display: inline-block;
+animation: supportFloat 3s ease-in-out infinite;
+}
+
+@keyframes supportFloat {
+0%, 100% {
+transform: translateY(0);
+}
+
+50% {
+transform: translateY(-7px);
+}
+}
+
+/* Fundo do carrinho */
+.overlay {
+transition: opacity 0.3s ease;
+}
+
+/* Painel do carrinho */
+.cart-panel {
+box-shadow: -15px 0 45px #00000055;
+border-left-color: #b37bff33;
+}
+
+.cart-header button,
+.modal-close {
+transition: 0.25s ease;
+}
+
+.cart-header button:hover,
+.modal-close:hover {
+background: #8247e5;
+transform: rotate(5deg) scale(1.05);
+}
+
+/* Total do carrinho */
+.cart-total strong {
+text-shadow: 0 0 15px #b37bff66;
+}
+
+/* Modais */
+.modal-content {
+animation: modalEntrance 0.35s ease both;
+border-color: #b37bff44;
+}
+
+@keyframes modalEntrance {
+from {
+opacity: 0;
+transform: translateY(25px) scale(0.97);
+}
+
+to {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+/* Campos do formulário */
+#checkoutForm input:not([type="checkbox"]),
+.pix-box textarea {
+transition:
+border-color 0.3s ease,
+box-shadow 0.3s ease,
+background 0.3s ease;
+}
+
+#checkoutForm input:focus,
+.pix-box textarea:focus {
+border-color: #b37bff;
+box-shadow: 0 0 18px #b37bff33;
+background: #10162a;
+}
+
+/* Caixa PIX */
+.pix-box {
+box-shadow: 0 0 20px #b37bff0d;
+transition: box-shadow 0.3s ease;
+}
+
+.pix-box:hover {
+box-shadow: 0 0 25px #b37bff22;
+}
+
+/* Rodapé */
+.footer {
+position: relative;
+overflow: hidden;
+}
+
+.footer .logo {
+transition: 0.3s ease;
+}
+
+.footer .logo:hover {
+text-shadow: 0 0 20px #b37bff99;
+}
+
+/* Seleção de texto */
+::selection {
+background: #8247e5;
+color: white;
+}
+
+/* Rolagem personalizada */
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: #080b16;
+}
+
+::-webkit-scrollbar-thumb {
+background: linear-gradient(#b37bff, #8247e5);
+border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #c49aff;
+}
+
+/* Ajustes para celular */
+@media (max-width: 768px) {
+.product-card:hover {
+transform: translateY(-3px);
+}
+
+.hero {
+animation-duration: 18s;
+}
+
+.support-icon {
+animation-duration: 4s;
+}
+}
+
+/* Respeita quem prefere menos animações */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation: none !important;
+transition: none !important;
+scroll-behavior: auto !important;
+}
+   }
