@@ -1,76 +1,114 @@
 let carrinho = [];
-const precoProdutos = {
-  banana: {nome:"BANANA CAT HUB", valor:20},
-  maru: {nome:"MARU HUB", valor:15}
+const produtos = {
+  banana: {
+    nome: "BANANA CAT HUB",
+    preco: 20
+  },
+  maru: {
+    nome: "MARU HUB",
+    preco: 15
+  }
 };
 
+// FUNÇÃO ADICIONAR AO CARRINHO
+function adicionarCarrinho(idProduto) {
+  carrinho.push(produtos[idProduto]);
+  atualizarCarrinho();
+  abrirCarrinho();
+}
+
+// ATUALIZAR VALOR E LISTA DO CARRINHO
+function atualizarCarrinho() {
+  let textoItens = "";
+  let valorTotal = 0;
+
+  carrinho.forEach((item) => {
+    textoItens += `<p>✅ ${item.nome} - R$ ${item.preco.toFixed(2).replace(".",",")}</p>`;
+    valorTotal = valorTotal + item.preco;
+  });
+
+  if(carrinho.length === 0){
+    textoItens = "<p>Seu carrinho está vazio. 🥺</p>";
+  }
+
+  document.getElementById("cartItems").innerHTML = textoItens;
+  document.getElementById("cartTotal").innerText = `R$ ${valorTotal.toFixed(2).replace(".",",")}`;
+  document.getElementById("cartCount").innerText = carrinho.length;
+}
+
+// ABRIR CARRINHO
 function abrirCarrinho(){
   document.getElementById("cartOverlay").style.display = "block";
   document.getElementById("cartPanel").style.transform = "translateX(0)";
 }
 
+// FECHAR CARRINHO
 function fecharCarrinho(){
   document.getElementById("cartOverlay").style.display = "none";
-  document.getElementById("cartPanel").style.transform = "translateX(100%)";
+  document.getElementById("cartPanel").style.transform = "translateX(105%)";
 }
 
-function adicionarCarrinho(idProduto){
-  carrinho.push(idProduto);
-  atualizarCarrinho();
-  abrirCarrinho();
-}
-
-function atualizarCarrinho(){
-  document.getElementById("cartCount").innerText = carrinho.length;
-  let htmlItens = "";
-  let total = 0;
-  carrinho.forEach((item)=>{
-    htmlItens += `<p>${precoProdutos[item].nome} - R$ ${precoProdutos[item].valor},00</p>`;
-    total += precoProdutos[item].valor;
-  })
-  if(carrinho.length === 0){
-    htmlItens = "<p>Seu carrinho está vazio!</p>";
-  }
-  document.getElementById("cartItems").innerHTML = htmlItens;
-  document.getElementById("cartTotal").innerText = `R$ ${total},00`;
-}
-
+// IR PARA CHECKOUT
 function irCheckout(){
+  if(carrinho.length === 0){
+    alert("Adicione algum produto primeiro!");
+    return;
+  }
   fecharCarrinho();
   document.getElementById("checkout").style.display = "flex";
 }
 
+// FECHAR CHECKOUT
 function fecharCheckout(){
   document.getElementById("checkout").style.display = "none";
 }
 
+// FECHAR PAGAMENTO
 function fecharPagamento(){
   document.getElementById("payment").style.display = "none";
 }
 
-document.addEventListener("DOMContentLoaded", function(){
-  const formulario = document.getElementById("checkoutForm");
-  formulario.addEventListener("submit", function(e){
-    e.preventDefault();
-    fecharCheckout();
-    document.getElementById("payment").style.display = "flex";
-  })
-})
+// FORMULÁRIO DE CHECKOUT
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  fecharCheckout();
+  document.getElementById("payment").style.display = "flex";
+});
 
+// COPIAR O CÓDIGO PIX
 function copiarPix(){
-  const campoPix = document.getElementById("pixCode");
-  const textoPix = campoPix.value.trim();
-  if(textoPix === ""){
-    alert("❌ Código PIX ainda não foi cadastrado!");
-    return;
-  }
-  navigator.clipboard.writeText(textoPix).then(()=>{
-    alert("✅ Código PIX copiado!");
-  }).catch(()=>{
-    alert("⚠️ Copie manualmente o código da caixa!");
-  })
+  const codigoPix = document.getElementById("pixCode");
+  codigoPix.select();
+  navigator.clipboard.writeText(codigoPix.value);
+  alert("✅ Código PIX copiado com sucesso!");
 }
 
+// MENSAGEM APÓS CLICAR JÁ FIZ O PAGAMENTO
 function marcarAguardando(){
-  alert("✅ Você marcou que já fez o pagamento! A nossa equipe vai analisar o seu pedido!")
+  alert("✅ Pedido enviado! Aguarde a nossa confirmação do pagamento!");
+  carrinho = [];
+  atualizarCarrinho();
+  fecharPagamento();
 }
+
+// ANIMAÇÕES DE ROLAGEM
+document.addEventListener("DOMContentLoaded", () => {
+  const elementos = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    elementos.forEach(elemento => {
+      observer.observe(elemento);
+    });
+  } else {
+    elementos.forEach(elemento => {
+      elemento.classList.add("visible");
+    });
+  }
+});
