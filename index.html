@@ -10,9 +10,19 @@
     <header class="cabecalho">
         <h1>SKYLAND STORE</h1>
         <p>Scripts Premium SkyLand Discord!</p>
+        <nav>
+            <a href="termos.html">Termos de Serviço</a>
+            <a href="reembolso.html">Política de Reembolso</a>
+            <a href="privacidade.html">Política de Privacidade</a>
+        </nav>
     </header>
 
     <main class="container">
+        <section class="aviso-importante">
+            <h3>⚠️ AVISO IMPORTANTE ANTES DE COMPRAR</h3>
+            <p>Ao realizar a compra você concorda com todos os nossos termos de serviço! Confira as nossas regras de reembolso de até 24 horas e os riscos inerentes aos produtos adquiridos.</p>
+        </section>
+
         <h2>Nossos Produtos</h2>
         <div class="grade-produtos">
 
@@ -50,7 +60,11 @@
 
                 <label>Seu Usuário do Discord:</label>
                 <input type="text" name="discord" required>
-                
+
+                <div style="margin:15px 0;">
+                    <input type="checkbox" id="aceitarTermos" required>
+                    <label for="aceitarTermos">Eu li e concordo com os <a href="termos.html" target="_blank">Termos de Serviço</a>, <a href="reembolso.html" target="_blank">Política de Reembolso</a> e <a href="privacidade.html" target="_blank">Política de Privacidade</a></label>
+                </div>
 
                 <button type="submit" class="botao-enviar-pedido">ENVIAR PEDIDO</button>
             </form>
@@ -66,6 +80,13 @@
             <button onclick="copiarPix()" class="botao-copiar">COPIAR CÓDIGO PIX</button>
         </div>
     </main>
+
+    <footer class="rodape">
+        <p>© 2026 SkyLand Store | Todos os direitos reservados</p>
+        <a href="termos.html">Termos de Serviço</a> |
+        <a href="reembolso.html">Política de Reembolso</a> |
+        <a href="privacidade.html">Política de Privacidade</a>
+    </footer>
 
     <script src="script.js"></script>
 </body>
