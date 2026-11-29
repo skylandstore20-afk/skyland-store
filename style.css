@@ -294,11 +294,5 @@ button {
   color:white;
   border-left:1px solid var(--border);
   transform: translateX(105%);
-  transition: transform .35s ease;
-  padding:25px;
-  overflow-y:auto;
-  box-shadow:-15px 0 40px rgba(0,0,0,.5);
-}
-.cart-panel.aberto {
-  transform:
-     
+  transition: transform .3
+   
