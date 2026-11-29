@@ -138,47 +138,47 @@
     </div>
   </aside>
 
-  <!-- CHECKOUT -->
+  <!-- CHECKOUT MELHORADO COM ÍCONES -->
   <section id="checkout" class="modal" aria-label="Finalizar compra">
     <div class="modal-content">
       <button class="modal-close" type="button" onclick="fecharCheckout()" aria-label="Fechar checkout">✕</button>
       <span class="tag">📝 FINALIZAR COMPRA</span>
-      <h2>Seus dados</h2>
-      <p>Preencha as informações para continuar com o seu pedido!</p>
+      <h2>📋 Preencha seus dados</h2>
+      <p>Preencha as informações abaixo para finalizar o seu pedido!</p>
       <form id="checkoutForm">
         <label for="customerName">👤 Nome completo</label>
         <input id="customerName" name="name" type="text" placeholder="Digite seu nome completo" autocomplete="name" required>
         <label for="customerEmail">📧 E‑mail</label>
         <input id="customerEmail" name="email" type="email" placeholder="seuemail@email.com" autocomplete="email" required>
-        <label for="customerDiscord">💬 Discord</label>
+        <label for="customerDiscord">💬 Usuário do Discord</label>
         <input id="customerDiscord" name="discord" type="text" placeholder="Seu usuário do Discord" required>
         <label class="terms-checkbox">
           <input type="checkbox" id="aceitarTermos" required>
           <span>✅ Li e aceito os termos de serviço e a política de reembolso.</span>
         </label>
-        <button id="botaoEnviar" class="primary-button full" type="submit">💸 Ir para o pagamento →</button>
+        <button id="botaoEnviar" class="primary-button full" type="submit">💳 Ir para o pagamento →</button>
       </form>
     </div>
   </section>
 
-  <!-- PAGAMENTO PIX -->
+  <!-- PAGAMENTO PIX MELHORADO -->
   <section id="payment" class="modal" aria-label="Pagamento PIX">
     <div class="modal-content">
       <button class="modal-close" type="button" onclick="fecharPagamento()" aria-label="Fechar pagamento">✕</button>
-      <span class="tag">💳 PAGAMENTO</span>
-      <h2>Pagamento via PIX</h2>
-      <p id="paymentDescription">Confira o valor total do seu pedido e faça o pagamento!</p>
-      <div class="payment-warning">
-        ⚠️ <strong>ATENÇÃO!</strong><br><br>Transfira SOMENTE o valor EXATO do pedido! Não envie valores diferentes! Após realizar o pagamento, clique em <strong>Já fiz o pagamento</strong> e aguarde a nossa confirmação!
+      <span class="tag">💳 PAGAMENTO VIA PIX</span>
+      <h2>✅ Confira o valor do pedido!</h2>
+      <p id="paymentDescription">Faça o pagamento do valor exato e depois nos avise!</p>
+      <div class="aviso-pix">
+        ⚠️ <strong>MUITO IMPORTANTE!</strong><br><br>✅ Transfira SOMENTE o valor EXATO!<br>✅ Não envie valores diferentes!<br>✅ Depois de pagar clique no botão abaixo!
       </div>
       <div class="pix-box">
-        <h3>🔑 PIX Copia e Cola</h3>
+        <h3>🔑 CÓDIGO PIX COPIA E COLA</h3>
         <textarea id="pixCode" readonly rows="3">COLOQUE AQUI O SEU CÓDIGO PIX COPIA E COLA COMPLETO</textarea>
-        <button class="primary-button full" type="button" onclick="copiarPix()">📋 Copiar código PIX</button>
+        <button class="primary-button full" type="button" onclick="copiarPix()">📋 COPIAR CÓDIGO PIX</button>
       </div>
-      <p id="paymentStatus" class="payment-status" aria-live="polite">⏳ Aguardando a confirmação do seu pagamento!</p>
-      <button class="primary-button full" type="button" onclick="marcarAguardando()">✅ Já fiz o pagamento</button>
-      <p class="payment-warning">A entrega acontecerá somente depois da confirmação da transação!</p>
+      <p id="paymentStatus" class="payment-status">⏳ Aguardando a confirmação do pagamento!</p>
+      <button class="primary-button full" type="button" onclick="marcarAguardando()">✅ JÁ REALIZEI O PAGAMENTO!</button>
+      <p class="texto-aviso-final">🚀 A entrega só será feita após a confirmação da nossa equipe!</p>
     </div>
   </section>
 
