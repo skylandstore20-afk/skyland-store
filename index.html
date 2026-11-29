@@ -358,20 +358,36 @@
       document.getElementById("payment").style.display = "none";
     }
 
-    async function copiarPix() {
-      const campo = document.getElementById("pixCode");
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(PIX_COPIA_E_COLA);
-        } else {
-          campo.focus();
-          campo.select();
-          campo.setSelectionRange(0, campo.value.length);
-          const copiou = document.execCommand("copy");
-          if (!copiou) throw new Error("Falha ao copiar");
-        }
-        document.getElementById("paymentStatus").textContent = "Código PIX copiado. Confira o destinatário e o valor no app do banco.";
-      } catch (erro) {
-        campo.focus();
-        campo.select();
-        document.getElementById("paymentStatus").textContent = "Não foi possível copiar automaticamente. Pressione e segure o código para copia
+    
+async function copiarPix() {
+  const campo = document.getElementById("pixCode");
+  const status = document.getElementById("paymentStatus");
+
+  if (!PIX_COPIA_E_COLA) {
+    status.textContent = "Código PIX não cadastrado.";
+    return;
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(PIX_COPIA_E_COLA);
+    } else {
+      campo.focus();
+      campo.select();
+      campo.setSelectionRange(0, campo.value.length);
+
+      if (!document.execCommand("copy")) {
+        throw new Error("Não foi possível copiar");
+      }
+    }
+
+    status.textContent = "PIX copiado! Confira os dados no aplicativo do banco.";
+  } catch (erro) {
+    campo.focus();
+    campo.select();
+    status.textContent = "Segure o código acima e escolha Copiar.";
+  }
+}
+  </script>
+</body>
+</html>
