@@ -7,11 +7,6 @@
 
 const FORMULARIO_URL = "https://formspree.io/f/xljbkwoz";
 
-// Coloque aqui um código PIX válido de cobrança.
-// Para cobranças dinâmicas do Mercado Pago,
-// será necessário conectar uma API pelo backend.
-const PIX_COPIA_E_COLA = "";
-
 // PRODUTOS
 
 let carrinho = [];
@@ -42,7 +37,7 @@ const botaoEnviar = document.getElementById("botaoEnviar");
 const overlay = document.getElementById("cartOverlay");
 const painelCarrinho = document.getElementById("cartPanel");
 
-// FORMATAÇÃO DE DINHEIRO
+// FORMATAÇÃO
 
 function formatarMoeda(valor) {
   return Number(valor).toLocaleString("pt-BR", {
@@ -62,21 +57,13 @@ function calcularTotal() {
 // ATUALIZAR CARRINHO
 
 function atualizarCarrinho() {
-
   contador.innerText = carrinho.length;
-
   listaItens.innerHTML = "";
 
   if (carrinho.length === 0) {
-
-    listaItens.innerHTML = `
-      <p>Seu carrinho está vazio.</p>
-    `;
-
+    listaItens.innerHTML = "<p>Seu carrinho está vazio.</p>";
   } else {
-
     carrinho.forEach((id, indice) => {
-
       const produto = precoProdutos[id];
 
       const item = document.createElement("div");
@@ -90,16 +77,23 @@ function atualizarCarrinho() {
         border-bottom: 1px solid #ffffff15;
       `;
 
-      const nome = document.createElement("span");
+      const informacoes = document.createElement("div");
 
+      informacoes.style.cssText = `
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      `;
+
+      const nome = document.createElement("span");
       nome.textContent = produto.nome;
 
       const preco = document.createElement("strong");
-
       preco.textContent = formatarMoeda(produto.preco);
 
-      const remover = document.createElement("button");
+      informacoes.append(nome, preco);
 
+      const remover = document.createElement("button");
       remover.type = "button";
       remover.textContent = "✕";
 
@@ -116,114 +110,74 @@ function atualizarCarrinho() {
         removerItem(indice);
       });
 
-      const informacoes = document.createElement("div");
-
-      informacoes.style.cssText = `
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-      `;
-
-      informacoes.append(nome, preco);
-
       item.append(informacoes, remover);
-
       listaItens.appendChild(item);
-
     });
-
   }
 
   totalTexto.innerText = formatarMoeda(calcularTotal());
-
 }
 
 // ADICIONAR PRODUTO
 
 function adicionarCarrinho(idProduto) {
-
   if (!precoProdutos[idProduto]) {
     alert("Produto não encontrado!");
     return;
   }
 
   carrinho.push(idProduto);
-
   atualizarCarrinho();
-
   abrirCarrinho();
-
 }
 
 // REMOVER PRODUTO
 
 function removerItem(indice) {
-
   if (indice < 0 || indice >= carrinho.length) {
     return;
   }
 
   carrinho.splice(indice, 1);
-
   atualizarCarrinho();
-
 }
 
 // ABRIR CARRINHO
 
 function abrirCarrinho() {
-
   overlay.style.display = "block";
-
   painelCarrinho.style.transform = "translateX(0)";
-
 }
 
 // FECHAR CARRINHO
 
 function fecharCarrinho() {
-
   overlay.style.display = "none";
-
   painelCarrinho.style.transform = "translateX(100%)";
-
 }
 
-// CONTINUAR PARA CHECKOUT
+// CHECKOUT
 
 function irCheckout() {
-
   if (carrinho.length === 0) {
-
     alert("Adicione um produto primeiro!");
-
     return;
-
   }
 
   fecharCarrinho();
-
   document.getElementById("checkout").style.display = "flex";
-
 }
-
-// FECHAR CHECKOUT
 
 function fecharCheckout() {
-
   document.getElementById("checkout").style.display = "none";
-
 }
 
-// FECHAR PAGAMENTO
-
 function fecharPagamento() {
-
   document.getElementById("payment").style.display = "none";
-
 }
 
 // COPIAR PIX
+
 async function copiarPix() {
   const campoPix = document.getElementById("pixCode");
 
@@ -249,47 +203,9 @@ async function copiarPix() {
   }
 }
 
-    alert("O código PIX ainda não foi configurado!");
-
-    return;
-
-  }
-
-  try {
-
-    await navigator.clipboard.writeText(campoPix.value);
-
-    alert("Código PIX copiado com sucesso!");
-
-  } catch (erro) {
-
-    campoPix.focus();
-    campoPix.select();
-
-    try {
-
-      const sucesso = document.execCommand("copy");
-
-      if (sucesso) {
-        alert("Código PIX copiado!");
-      } else {
-        alert("Não foi possível copiar. Copie manualmente.");
-      }
-
-    } catch (erroCopia) {
-
-      alert("Copie o código PIX manualmente.");
-
-    }
-
-  }
-
-}
-
 // AVISO DE PAGAMENTO
 
 function marcarAguardando() {
-
   const status = document.getElementById("paymentStatus");
 
   status.innerText =
@@ -299,23 +215,17 @@ function marcarAguardando() {
     "Seu pedido está aguardando confirmação. " +
     "Esta ação não confirma o pagamento."
   );
-
 }
 
 // ENVIO DO FORMULÁRIO
 
 formulario.addEventListener("submit", async function(evento) {
-
   evento.preventDefault();
 
   if (carrinho.length === 0) {
-
     alert("Seu carrinho está vazio!");
-
     fecharCheckout();
-
     return;
-
   }
 
   if (!formulario.reportValidity()) {
@@ -323,11 +233,9 @@ formulario.addEventListener("submit", async function(evento) {
   }
 
   botaoEnviar.innerText = "ENVIANDO PEDIDO...";
-
   botaoEnviar.disabled = true;
 
   try {
-
     const dados = new FormData(formulario);
 
     const produtos = carrinho.map(id => {
@@ -335,34 +243,24 @@ formulario.addEventListener("submit", async function(evento) {
     });
 
     const total = calcularTotal();
-
     const pedido = "SKY-" + Date.now();
 
     dados.append("Pedido", pedido);
-
     dados.append("Produtos", produtos.join(", "));
-
     dados.append("Quantidade", carrinho.length);
-
     dados.append("Valor total", formatarMoeda(total));
 
     const resposta = await fetch(FORMULARIO_URL, {
-
       method: "POST",
-
       body: dados,
-
       headers: {
         "Accept": "application/json"
       }
-
     });
 
     if (!resposta.ok) {
       throw new Error("Falha ao enviar o pedido.");
     }
-
-    // ATUALIZAR PAGAMENTO
 
     document.getElementById("paymentDescription").innerText =
       "Pedido " + pedido + " | Total: " + formatarMoeda(total);
@@ -370,16 +268,11 @@ formulario.addEventListener("submit", async function(evento) {
     document.getElementById("paymentStatus").innerText =
       "Aguardando confirmação do pagamento.";
 
-
-
-    // ABRIR PAGAMENTO
-
     fecharCheckout();
 
     document.getElementById("payment").style.display = "flex";
 
   } catch (erro) {
-
     console.error("Erro:", erro);
 
     alert(
@@ -388,19 +281,11 @@ formulario.addEventListener("submit", async function(evento) {
     );
 
   } finally {
-
     botaoEnviar.innerText = "Ir para o pagamento";
-
     botaoEnviar.disabled = false;
-
   }
-
 });
 
 // INICIALIZAÇÃO
 
 atualizarCarrinho();
-
-
-
-
