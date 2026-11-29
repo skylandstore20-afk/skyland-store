@@ -70,19 +70,27 @@ function fecharCheckout(){
 
 function copiarPix(){
   const campoPix = document.getElementById("pixCode");
+  if(campoPix.value.trim() === ""){
+    alert("Coloque o código PIX primeiro no arquivo index!");
+    return;
+  }
   campoPix.select();
   navigator.clipboard.writeText(campoPix.value);
-  alert("Código PIX copiado!");
+  alert("✅ Código PIX copiado com sucesso!");
 }
 
 function marcarAguardando(){
-  alert("Agradecemos! Vamos confirmar o seu pagamento!");
+  alert("✅ Agradecemos! Vamos confirmar o seu pagamento em breve!");
 }
 
 // ENVIO DO FORMULÁRIO
 const formulario = document.getElementById("checkoutForm");
+const botaoEnviar = document.getElementById("botaoEnviar");
 formulario.addEventListener("submit", async function(evento){
   evento.preventDefault();
+  botaoEnviar.innerText = "ENVIANDO PEDIDO...";
+  botaoEnviar.disabled = true;
+
   let valorTotal = 0;
   carrinho.forEach(item => {
     valorTotal += precoProdutos[item].preco;
@@ -90,16 +98,25 @@ formulario.addEventListener("submit", async function(evento){
   document.getElementById("paymentDescription").innerText = "Valor total do pedido: R$ " + valorTotal + ",00";
 
   const dados = new FormData(formulario);
-  await fetch("https://formspree.io/f/xljbkwoz", {
-    method: "POST",
-    body: dados,
-    headers: {
-      "Accept": "application/json"
+  try{
+    const resposta = await fetch("https://formspree.io/f/xljbkwoz", {
+      method: "POST",
+      body: dados,
+      headers: {
+        "Accept": "application/json"
+      }
+    })
+    if(resposta.ok){
+      fecharCheckout();
+      document.getElementById("payment").style.display = "flex";
+    }else{
+      alert("❌ Falha ao enviar o pedido, tente novamente!");
     }
-  })
-
-  fecharCheckout();
-  document.getElementById("payment").style.display = "flex";
+  }catch(erro){
+    alert("❌ Sem internet, verifique a sua conexão!");
+  }
+  botaoEnviar.innerText = "Ir para o pagamento";
+  botaoEnviar.disabled = false;
 })
 
 function fecharPagamento(){
