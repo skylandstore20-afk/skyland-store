@@ -1,24 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090711">
-  <title>SkyLand Store | Scripts Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="SkyLand Store - Scripts premium com pagamento PIX.">
+  <title>SkyLand Store | Premium</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="header">
-  <a href="index.html" class="logo">SKYLAND<span>STORE</span></a>
-  <nav>
-    <a href="index.html">Início</a>
-    <a href="pedidos.html">Meus pedidos</a>
-    <a href="termos.html">Termos</a>
-  </nav>
-  <button class="cart-button" onclick="abrirCarrinho()">
-    🛒 <span id="cartCount">0</span>
-  </button>
+  <div class="header-content">
+    <a href="index.html" class="logo">SKYLAND<span>STORE</span></a>
+
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="pedidos.html">Meus pedidos</a>
+      <a href="termos.html">Termos</a>
+    </nav>
+
+    <button id="cartButton" class="cart-button" type="button">
+      🛒 Carrinho <span id="cartCount" class="cart-count">0</span>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -26,54 +32,80 @@
     <div class="hero-content">
       <span class="tag">✦ SKYLAND PREMIUM STORE</span>
       <h1>O próximo nível<br>começa <span>aqui.</span></h1>
-      <p>Scripts premium, pagamento PIX e entrega automática.</p>
-      <a href="#produtos" class="primary-button">Explorar produtos</a>
+      <p>Encontre seus scripts premium com pagamento PIX e entrega após confirmação.</p>
+      <a href="#produtos" class="primary-button">Explorar produtos →</a>
     </div>
+
     <div class="hero-image">
-      <img src="banner.jpg" alt="Banner SkyLand Store"
-           onerror="this.style.display='none'">
+      <img src="banner.jpg" alt="SkyLand Store"
+           onerror="this.parentElement.style.display='none'">
     </div>
   </section>
 
   <section class="benefits">
-    <div>⚡ <strong>Entrega automática</strong></div>
-    <div>🔒 <strong>Pagamento seguro</strong></div>
-    <div>💎 <strong>Scripts premium</strong></div>
+    <div class="benefit">
+      <h3>⚡ Entrega automática</h3>
+      <p>Receba seu produto após a confirmação do pagamento.</p>
+    </div>
+    <div class="benefit">
+      <h3>🔒 Pagamento PIX</h3>
+      <p>Pagamento processado pelo Mercado Pago.</p>
+    </div>
+    <div class="benefit">
+      <h3>💎 Produtos premium</h3>
+      <p>Confira nossa coleção disponível.</p>
+    </div>
   </section>
 
   <section id="produtos" class="products-section">
-    <span class="tag">NOSSA COLEÇÃO</span>
-    <h2>Produtos disponíveis</h2>
-    <p class="section-description">Escolha seu script favorito.</p>
+    <div class="section-heading">
+      <span class="tag">NOSSA COLEÇÃO</span>
+      <h2>Produtos disponíveis</h2>
+      <p>Escolha seu próximo produto premium.</p>
+    </div>
 
     <div class="products-grid">
 
       <article class="product-card">
         <div class="product-image">
+          <span class="product-badge">PREMIUM</span>
           <img src="bananahub.jpg" alt="Banana Hub">
         </div>
         <div class="product-info">
-          <span class="product-label">PREMIUM</span>
+          <span class="product-label">ACESSO VITALÍCIO</span>
           <h3>BANANA HUB</h3>
-          <p>Script Premium Lifetime.</p>
+          <p class="product-description">Script Premium Lifetime.</p>
           <div class="product-bottom">
-            <strong>R$ 20,00</strong>
-            <button onclick="adicionarCarrinho('banana')">Comprar</button>
+            <div class="product-price">
+              R$ 20,00
+              <small>Pagamento único</small>
+            </div>
+            <button class="primary-button buy-button"
+                    data-add-to-cart="banana" type="button">
+              Comprar
+            </button>
           </div>
         </div>
       </article>
 
       <article class="product-card">
         <div class="product-image">
+          <span class="product-badge">PREMIUM</span>
           <img src="maruhub.jpg" alt="Maru Hub">
         </div>
         <div class="product-info">
-          <span class="product-label">PREMIUM</span>
+          <span class="product-label">ACESSO VITALÍCIO</span>
           <h3>MARU HUB</h3>
-          <p>Script Premium Lifetime.</p>
+          <p class="product-description">Script Premium Lifetime.</p>
           <div class="product-bottom">
-            <strong>R$ 15,00</strong>
-            <button onclick="adicionarCarrinho('maru')">Comprar</button>
+            <div class="product-price">
+              R$ 15,00
+              <small>Pagamento único</small>
+            </div>
+            <button class="primary-button buy-button"
+                    data-add-to-cart="maru" type="button">
+              Comprar
+            </button>
           </div>
         </div>
       </article>
@@ -84,48 +116,68 @@
   <section class="notice">
     <h3>⚠️ Antes de comprar</h3>
     <p>Confira os termos de serviço, política de reembolso e compatibilidade do produto antes de concluir seu pedido.</p>
-    <a href="termos.html">Consultar termos</a>
+    <a href="termos.html">Consultar termos →</a>
   </section>
 </main>
 
 <!-- CARRINHO -->
-<div id="cartOverlay" class="overlay" onclick="fecharCarrinho()"></div>
+<div id="cartOverlay" class="cart-overlay"></div>
 
-<aside id="cartPanel" class="cart-panel">
+<aside id="cartDrawer" class="cart-drawer">
   <div class="cart-header">
-    <h2>Seu carrinho</h2>
-    <button onclick="fecharCarrinho()">✕</button>
+    <div>
+      <span class="tag">SKYLAND STORE</span>
+      <h2>Seu carrinho</h2>
+    </div>
+    <button id="closeCart" class="close-cart" type="button">✕</button>
   </div>
 
-  <div id="cartItems"></div>
+  <div id="cartItems" class="cart-items"></div>
 
   <div class="cart-footer">
-    <div class="total">
+    <div class="cart-total">
       <span>Total</span>
       <strong id="cartTotal">R$ 0,00</strong>
     </div>
-    <button class="primary-button full" onclick="irCheckout()">
-      Finalizar compra
+    <button id="checkoutButton" class="primary-button checkout-button"
+            type="button">
+      Finalizar compra →
     </button>
+    <p class="small-text">Pagamento via PIX pelo Mercado Pago.</p>
   </div>
 </aside>
 
 <!-- CHECKOUT -->
-<section id="checkout" class="modal">
+<section id="checkoutModal" class="modal">
   <div class="modal-content">
-    <button class="close" onclick="fecharCheckout()">✕</button>
-    <h2>Finalizar pedido</h2>
-    <p>Informe seus dados para continuar.</p>
+    <div class="modal-header">
+      <div>
+        <span class="tag">FINALIZAÇÃO</span>
+        <h2>Seus dados</h2>
+      </div>
+      <button id="closeCheckout" class="close-modal" type="button">✕</button>
+    </div>
+
+    <p class="modal-description">Informe seus dados para gerar seu pedido.</p>
 
     <form id="checkoutForm">
-      <label>Seu nome</label>
-      <input name="name" required maxlength="80" placeholder="Seu nome">
+      <div class="form-group">
+        <label for="name">Seu nome</label>
+        <input id="name" name="name" required maxlength="80"
+               placeholder="Digite seu nome">
+      </div>
 
-      <label>E-mail</label>
-      <input name="email" type="email" required placeholder="seu@email.com">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required
+               placeholder="seu@email.com">
+      </div>
 
-      <label>Usuário do Discord</label>
-      <input name="discord" required maxlength="80" placeholder="Seu Discord">
+      <div class="form-group">
+        <label for="discord">Usuário do Discord</label>
+        <input id="discord" name="discord" required maxlength="80"
+               placeholder="Seu Discord">
+      </div>
 
       <label class="terms-check">
         <input type="checkbox" required>
@@ -133,16 +185,18 @@
       </label>
 
       <button type="submit" class="primary-button full">
-        Gerar PIX
+        Gerar PIX →
       </button>
     </form>
   </div>
 </section>
 
 <!-- PAGAMENTO -->
-<section id="payment" class="modal">
-  <div class="modal-content">
-    <button class="close" onclick="fecharPagamento()">✕</button>
+<section id="paymentModal" class="modal">
+  <div class="modal-content payment-info">
+    <button id="closePayment" class="close-modal payment-close"
+            type="button">✕</button>
+
     <span class="tag">PAGAMENTO PIX</span>
     <h2>Finalize seu pedido</h2>
     <p id="paymentDescription"></p>
@@ -151,17 +205,18 @@
       Aguardando pagamento...
     </div>
 
-    <img id="pixQr" class="pix-qr" alt="QR Code PIX" hidden>
+    <img id="pixQr" class="payment-qr" alt="QR Code PIX" hidden>
 
-    <label>00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334794368163047465</label>
-    <textarea id="pixCode" readonly></textarea>
+    <label for="pixCode">Código PIX copia e cola</label>
+    <textarea id="pixCode" class="pix-code" readonly
+              placeholder="O código PIX aparecerá aqui após a geração do pedido."></textarea>
 
-    <button class="primary-button full" onclick="copiarPix()">
+    <button id="copyPixButton" class="primary-button full" type="button">
       Copiar código PIX
     </button>
 
     <p class="small-text">
-      Sua chave será liberada automaticamente após a confirmação do pagamento.
+      A entrega será liberada após a confirmação real do pagamento.
     </p>
   </div>
 </section>
@@ -169,8 +224,11 @@
 <footer class="footer">
   <a class="logo" href="index.html">SKYLAND<span>STORE</span></a>
   <p>© 2026 SkyLand Store. Todos os direitos reservados.</p>
-  <a href="privacidade.html">Privacidade</a>
-  <a href="reembolso.html">Reembolso</a>
+  <div class="footer-links">
+    <a href="privacidade.html">Privacidade</a>
+    <a href="reembolso.html">Reembolso</a>
+    <a href="termos.html">Termos</a>
+  </div>
 </footer>
 
 <script src="script.js"></script>
