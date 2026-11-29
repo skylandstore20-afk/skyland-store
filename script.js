@@ -383,3 +383,20 @@ formulario.addEventListener("submit", async function(evento) {
 // INICIALIZAÇÃO
 
 atualizarCarrinho();
+
+
+
+function copiarPix(){
+  const campoPix = document.getElementById("pixCode");
+  const textoPix = campoPix.value.trim();
+  if(textoPix === ""){
+    alert("❌ Código PIX não foi cadastrado ainda!");
+    return;
+  }
+  navigator.clipboard.writeText(textoPix).then(()=>{
+    alert("✅ Código PIX copiado com sucesso!");
+  }).catch(()=>{
+    alert("⚠️ Se não copiou automaticamente, copie manualmente o código da caixa!");
+  })
+}
+
