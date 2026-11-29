@@ -1,3 +1,4 @@
+index.html — SKYLAND STORE
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -81,7 +82,6 @@
 
       <div class="products-grid">
 
-        <!-- BANANA HUB -->
         <article class="product-card">
           <div class="product-image">
             <img src="bananahub.jpg"
@@ -93,10 +93,9 @@
             <h3>BANANA CAT HUB</h3>
 
             <p class="product-description">
-              Receba no seu e-mail após a confirmação
-              do pagamento. Produto com entrega automática
-              após confirmação do pagamento.
-              PERMANENTE - lifetime
+              Produto digital com entrega após
+              confirmação do pagamento.
+              PERMANENTE - lifetime.
             </p>
 
             <div class="product-bottom">
@@ -109,7 +108,6 @@
           </div>
         </article>
 
-        <!-- MARU HUB -->
         <article class="product-card">
           <div class="product-image">
             <img src="maruhub.jpg"
@@ -121,9 +119,9 @@
             <h3>MARU HUB</h3>
 
             <p class="product-description">
-              Produto com entrega automática após
+              Produto digital com entrega após
               confirmação do pagamento.
-              PERMANENTE - lifetime
+              PERMANENTE - lifetime.
             </p>
 
             <div class="product-bottom">
@@ -148,33 +146,31 @@
       </div>
 
       <div class="terms-box">
+
         <div class="term-item">
           <h3>✅ Política de reembolso</h3>
           <p>
-            Você pode solicitar uma análise de reembolso
-            em até 24 horas após a compra, conforme as
-            condições aplicáveis e a legislação vigente.
+            Solicitações serão analisadas conforme
+            as condições aplicáveis e a legislação vigente.
           </p>
         </div>
 
         <div class="term-item">
           <h3>📌 Termos gerais</h3>
           <p>
-            Ao finalizar uma compra, você concorda com
-            os termos de serviço da SkyLand Store.
-            Não compartilhe o produto adquirido com
-            outras pessoas quando a licença for individual.
+            Ao realizar uma compra, você concorda
+            com os termos de serviço da SkyLand Store.
           </p>
         </div>
 
         <div class="term-item">
-          <h3>💬 Como solicitar reembolso?</h3>
+          <h3>💬 Como solicitar ajuda?</h3>
           <p>
-            Entre em contato com nosso suporte pelo
-            Discord e informe o número do pedido e
-            o comprovante de pagamento para análise.
+            Entre em contato com nosso suporte
+            pelo Discord e informe os dados do pedido.
           </p>
         </div>
+
       </div>
     </section>
 
@@ -192,8 +188,7 @@
 
         <p>
           Nossa equipe auxilia na análise dos pedidos,
-          confirmação de pagamentos, entrega dos produtos
-          e solicitações de reembolso.
+          confirmação de pagamentos e entrega dos produtos.
         </p>
 
         <a class="primary-button"
@@ -217,7 +212,8 @@
 
     <div class="cart-header">
       <h2>🛒 Meu carrinho</h2>
-      <button type="button" onclick="fecharCarrinho()"
+      <button type="button"
+        onclick="fecharCarrinho()"
         aria-label="Fechar carrinho">✕</button>
     </div>
 
@@ -231,8 +227,8 @@
         <strong id="cartTotal">R$ 0,00</strong>
       </div>
 
-      <button class="primary-button full" type="button"
-        onclick="irCheckout()">
+      <button class="primary-button full"
+        type="button" onclick="irCheckout()">
         Continuar →
       </button>
     </div>
@@ -243,16 +239,16 @@
     aria-label="Finalizar compra">
 
     <div class="modal-content">
-      <button class="modal-close" type="button"
-        onclick="fecharCheckout()" aria-label="Fechar checkout">
-        ✕
-      </button>
+      <button class="modal-close"
+        type="button" onclick="fecharCheckout()"
+        aria-label="Fechar checkout">✕</button>
 
       <span class="tag">FINALIZAR COMPRA</span>
       <h2>Seus dados</h2>
       <p>Preencha as informações para continuar.</p>
 
       <form id="checkoutForm">
+
         <label for="customerName">Nome</label>
         <input id="customerName" name="name"
           type="text" placeholder="Seu nome"
@@ -280,6 +276,7 @@
           class="primary-button full" type="submit">
           Ir para o pagamento →
         </button>
+
       </form>
     </div>
   </section>
@@ -289,10 +286,9 @@
     aria-label="Pagamento PIX">
 
     <div class="modal-content">
-      <button class="modal-close" type="button"
-        onclick="fecharPagamento()" aria-label="Fechar pagamento">
-        ✕
-      </button>
+      <button class="modal-close"
+        type="button" onclick="fecharPagamento()"
+        aria-label="Fechar pagamento">✕</button>
 
       <span class="tag">PAGAMENTO</span>
       <h2>Pagamento via PIX</h2>
@@ -304,12 +300,10 @@
       <div class="pix-box">
         <h3>🔑 PIX Copia e Cola</h3>
 
-      
-
-<textarea
-  id="pixCode"
-  readonly
-  rows="3">00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr38452333475350796304C470</textarea>
+        <textarea
+          id="pixCode"
+          readonly
+          rows="3">00020126360014BR.GOV.BCB.PIX0114+55889823177785204000053039865802BR5925Joao Pedro Araujo da Silv6009SAO PAULO62140510cLpYg2XqmK6304D47E</textarea>
 
         <button class="primary-button full"
           type="button" onclick="copiarPix()">
@@ -317,8 +311,8 @@
         </button>
       </div>
 
-      <p id="paymentStatus" class="payment-status"
-        aria-live="polite">
+      <p id="paymentStatus"
+        class="payment-status" aria-live="polite">
         Aguardando pagamento.
       </p>
 
@@ -329,9 +323,9 @@
 
       <p class="payment-warning">
         ⚠️ Atenção: seu pedido será analisado após
-        o pagamento. A entrega acontecerá depois
-        da confirmação da transação.
+        a confirmação do pagamento.
       </p>
+
     </div>
   </section>
 
@@ -357,3 +351,13 @@
 
 </body>
 </html>
+
+Arquivos que devem estar no GitHub:
+
+- "index.html"
+- "style.css"
+- "script.js"
+- "bananahub.jpg"
+- "maruhub.jpg"
+
+Atenção: o PIX acima é estático. Ele não gera automaticamente uma cobrança de R$ 20 ou R$ 15, nem confirma o pagamento. Para isso, será necessário integrar uma API de pagamentos segura no backend. Teste o código com uma cobrança pequena antes de divulgar a loja.
