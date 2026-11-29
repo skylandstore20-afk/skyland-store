@@ -25,7 +25,7 @@ function removerItem(indice) {
   atualizarCarrinho();
 }
 
-// ATUALIZAR CARRINHO COMPLETO (AGORA TEM BOTÃO DE REMOVER!)
+// ATUALIZAR CARRINHO COMPLETO
 function atualizarCarrinho() {
   let textoItens = "";
   let valorTotal = 0;
@@ -52,40 +52,40 @@ function atualizarCarrinho() {
 // ABRIR CARRINHO
 function abrirCarrinho(){
   document.getElementById("cartOverlay").style.display = "block";
-  document.getElementById("cartPanel").style.transform = "translateX(0)";
+  document.getElementById("cartPanel").classList.add("aberto");
 }
 
 // FECHAR CARRINHO
 function fecharCarrinho(){
   document.getElementById("cartOverlay").style.display = "none";
-  document.getElementById("cartPanel").style.transform = "translateX(105%)";
+  document.getElementById("cartPanel").classList.remove("aberto");
 }
 
-// IR PARA CHECKOUT (ESSE ERA O QUE ESTAVA QUEBRADO!)
+// ABRIR CHECKOUT
 function irCheckout(){
   if(carrinho.length === 0){
     alert("Adicione algum produto primeiro!");
     return;
   }
   fecharCarrinho();
-  document.getElementById("checkout").style.display = "flex";
+  document.getElementById("checkout").classList.add("active");
 }
 
 // FECHAR CHECKOUT
 function fecharCheckout(){
-  document.getElementById("checkout").style.display = "none";
+  document.getElementById("checkout").classList.remove("active");
 }
 
 // FECHAR PAGAMENTO
 function fecharPagamento(){
-  document.getElementById("payment").style.display = "none";
+  document.getElementById("payment").classList.remove("active");
 }
 
 // FORMULÁRIO DE CHECKOUT
 document.getElementById("checkoutForm").addEventListener("submit", function(e){
   e.preventDefault();
   fecharCheckout();
-  document.getElementById("payment").style.display = "flex";
+  document.getElementById("payment").classList.add("active");
 });
 
 // COPIAR O CÓDIGO PIX
