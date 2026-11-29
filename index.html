@@ -125,25 +125,26 @@
 
   <!-- OVERLAY CARRINHO -->
   <div id="cartOverlay" class="overlay" onclick="fecharCarrinho()"></div>
-  <!-- PAINEL CARRINHO -->
+  <!-- PAINEL CARRINHO (AQUI DENTRO VAI TUDO: ITENS, CHECKOUT E PIX!!!) -->
   <aside id="cartPanel" class="cart-panel" aria-label="Carrinho de compras">
     <div class="cart-header">
-      <h2>🛒 Meu carrinho</h2>
+      <h2 id="tituloCarrinho">🛒 Meu carrinho</h2>
       <button type="button" onclick="fecharCarrinho()" aria-label="Fechar carrinho">✕</button>
     </div>
-    <div id="cartItems" class="cart-items"><p>Seu carrinho está vazio. 🥺</p></div>
-    <div class="cart-footer">
-      <div class="cart-total"><span>💸 Total:</span><strong id="cartTotal">R$ 0,00</strong></div>
-      <button class="primary-button full" type="button" onclick="irCheckout()">✅ Continuar para o checkout →</button>
-    </div>
-  </aside>
 
-  <!-- CHECKOUT MODAL -->
-  <div id="checkout" class="modal" aria-label="Finalizar compra">
-    <div class="modal-content">
-      <button class="modal-close" type="button" onclick="fecharCheckout()" aria-label="Fechar checkout">✕</button>
+    <!-- ETAPA 1: LISTA DOS PRODUTOS NO CARRINHO -->
+    <div id="etapaCarrinho">
+      <div id="cartItems" class="cart-items"><p>Seu carrinho está vazio. 🥺</p></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>💸 Total:</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <button class="primary-button full" type="button" onclick="irCheckout()">✅ Continuar para o checkout →</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 2: FORMULÁRIO DE CHECKOUT -->
+    <div id="etapaCheckout" style="display:none;">
       <span class="tag">📝 FINALIZAR COMPRA</span>
-      <h2>📋 Preencha seus dados</h2>
+      <h3>Preencha seus dados</h3>
       <p>Preencha as informações abaixo para finalizar o seu pedido!</p>
       <form id="checkoutForm">
         <label for="customerName">👤 Nome completo</label>
@@ -158,29 +159,28 @@
         </label>
         <button id="botaoEnviar" class="primary-button full" type="submit">💳 Ir para o pagamento →</button>
       </form>
+      <button style="margin-top:12px; width:100%; padding:10px; border:none; border-radius:8px;" onclick="voltarParaCarrinho()">⬅️ Voltar para o carrinho</button>
     </div>
-  </div>
 
-  <!-- PAGAMENTO PIX MODAL -->
-  <div id="payment" class="modal" aria-label="Pagamento PIX">
-    <div class="modal-content">
-      <button class="modal-close" type="button" onclick="fecharPagamento()" aria-label="Fechar pagamento">✕</button>
+    <!-- ETAPA 3: TELA DO PIX -->
+    <div id="etapaPix" style="display:none;">
       <span class="tag">💳 PAGAMENTO VIA PIX</span>
-      <h2>✅ Confira o valor do pedido!</h2>
+      <h3>✅ Confira o valor do pedido!</h3>
       <p id="paymentDescription">Faça o pagamento do valor exato e depois nos avise!</p>
       <div class="aviso-pix">
         ⚠️ <strong>MUITO IMPORTANTE!</strong><br><br>✅ Transfira SOMENTE o valor EXATO!<br>✅ Não envie valores diferentes!<br>✅ Depois de pagar clique no botão abaixo!
       </div>
       <div class="pix-box">
-        <h3>🔑 CÓDIGO PIX COPIA E COLA</h3>
+        <h4>🔑 CÓDIGO PIX COPIA E COLA</h4>
         <textarea id="pixCode" readonly rows="3">COLOQUE AQUI O SEU CÓDIGO PIX COPIA E COLA COMPLETO</textarea>
         <button class="primary-button full" type="button" onclick="copiarPix()">📋 COPIAR CÓDIGO PIX</button>
       </div>
       <p id="paymentStatus" class="payment-status">⏳ Aguardando a confirmação do pagamento!</p>
       <button class="primary-button full" type="button" onclick="marcarAguardando()">✅ JÁ REALIZEI O PAGAMENTO!</button>
       <p class="texto-aviso-final">🚀 A entrega só será feita após a confirmação da nossa equipe!</p>
+      <button style="margin-top:12px; width:100%; padding:10px; border:none; border-radius:8px;" onclick="voltarParaCheckout()">⬅️ Voltar para os dados</button>
     </div>
-  </div>
+  </aside>
 
   <!-- RODAPÉ -->
   <footer class="footer">
