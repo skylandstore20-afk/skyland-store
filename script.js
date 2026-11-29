@@ -1,291 +1,76 @@
-
-/* ==============================
-   SKYLAND STORE - SCRIPT
-============================== */
-
-// CONFIGURAÇÕES
-
-const FORMULARIO_URL = "https://formspree.io/f/xljbkwoz";
-
-// PRODUTOS
-
 let carrinho = [];
-
 const precoProdutos = {
-  banana: {
-    id: "banana",
-    nome: "BANANA CAT HUB",
-    preco: 20
-  },
-
-  maru: {
-    id: "maru",
-    nome: "MARU HUB",
-    preco: 15
-  }
+  banana: {nome:"BANANA CAT HUB", valor:20},
+  maru: {nome:"MARU HUB", valor:15}
 };
 
-// ELEMENTOS
-
-const contador = document.getElementById("cartCount");
-const listaItens = document.getElementById("cartItems");
-const totalTexto = document.getElementById("cartTotal");
-
-const formulario = document.getElementById("checkoutForm");
-const botaoEnviar = document.getElementById("botaoEnviar");
-
-const overlay = document.getElementById("cartOverlay");
-const painelCarrinho = document.getElementById("cartPanel");
-
-// FORMATAÇÃO
-
-function formatarMoeda(valor) {
-  return Number(valor).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
+function abrirCarrinho(){
+  document.getElementById("cartOverlay").style.display = "block";
+  document.getElementById("cartPanel").style.transform = "translateX(0)";
 }
 
-// CALCULAR TOTAL
-
-function calcularTotal() {
-  return carrinho.reduce((total, id) => {
-    return total + precoProdutos[id].preco;
-  }, 0);
+function fecharCarrinho(){
+  document.getElementById("cartOverlay").style.display = "none";
+  document.getElementById("cartPanel").style.transform = "translateX(100%)";
 }
 
-// ATUALIZAR CARRINHO
-
-function atualizarCarrinho() {
-  contador.innerText = carrinho.length;
-  listaItens.innerHTML = "";
-
-  if (carrinho.length === 0) {
-    listaItens.innerHTML = "<p>Seu carrinho está vazio.</p>";
-  } else {
-    carrinho.forEach((id, indice) => {
-      const produto = precoProdutos[id];
-
-      const item = document.createElement("div");
-
-      item.style.cssText = `
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 0;
-        border-bottom: 1px solid #ffffff15;
-      `;
-
-      const informacoes = document.createElement("div");
-
-      informacoes.style.cssText = `
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-      `;
-
-      const nome = document.createElement("span");
-      nome.textContent = produto.nome;
-
-      const preco = document.createElement("strong");
-      preco.textContent = formatarMoeda(produto.preco);
-
-      informacoes.append(nome, preco);
-
-      const remover = document.createElement("button");
-      remover.type = "button";
-      remover.textContent = "✕";
-
-      remover.style.cssText = `
-        background: #e54848;
-        border: none;
-        color: white;
-        padding: 8px 12px;
-        border-radius: 7px;
-        cursor: pointer;
-      `;
-
-      remover.addEventListener("click", () => {
-        removerItem(indice);
-      });
-
-      item.append(informacoes, remover);
-      listaItens.appendChild(item);
-    });
-  }
-
-  totalTexto.innerText = formatarMoeda(calcularTotal());
-}
-
-// ADICIONAR PRODUTO
-
-function adicionarCarrinho(idProduto) {
-  if (!precoProdutos[idProduto]) {
-    alert("Produto não encontrado!");
-    return;
-  }
-
+function adicionarCarrinho(idProduto){
   carrinho.push(idProduto);
   atualizarCarrinho();
   abrirCarrinho();
 }
 
-// REMOVER PRODUTO
-
-function removerItem(indice) {
-  if (indice < 0 || indice >= carrinho.length) {
-    return;
+function atualizarCarrinho(){
+  document.getElementById("cartCount").innerText = carrinho.length;
+  let htmlItens = "";
+  let total = 0;
+  carrinho.forEach((item)=>{
+    htmlItens += `<p>${precoProdutos[item].nome} - R$ ${precoProdutos[item].valor},00</p>`;
+    total += precoProdutos[item].valor;
+  })
+  if(carrinho.length === 0){
+    htmlItens = "<p>Seu carrinho está vazio!</p>";
   }
-
-  carrinho.splice(indice, 1);
-  atualizarCarrinho();
+  document.getElementById("cartItems").innerHTML = htmlItens;
+  document.getElementById("cartTotal").innerText = `R$ ${total},00`;
 }
 
-// ABRIR CARRINHO
-
-function abrirCarrinho() {
-  overlay.style.display = "block";
-  painelCarrinho.style.transform = "translateX(0)";
-}
-
-// FECHAR CARRINHO
-
-function fecharCarrinho() {
-  overlay.style.display = "none";
-  painelCarrinho.style.transform = "translateX(100%)";
-}
-
-// CHECKOUT
-
-function irCheckout() {
-  if (carrinho.length === 0) {
-    alert("Adicione um produto primeiro!");
-    return;
-  }
-
+function irCheckout(){
   fecharCarrinho();
   document.getElementById("checkout").style.display = "flex";
 }
 
-function fecharCheckout() {
+function fecharCheckout(){
   document.getElementById("checkout").style.display = "none";
 }
 
-function fecharPagamento() {
+function fecharPagamento(){
   document.getElementById("payment").style.display = "none";
 }
 
-// COPIAR PIX
-
-async function copiarPix() {
-  const campoPix = document.getElementById("pixCode");
-
-  if (!campoPix || !campoPix.value.trim()) {
-    alert("Código PIX não encontrado!");
-    return;
-  }
-
-  campoPix.focus();
-  campoPix.select();
-
-  try {
-    await navigator.clipboard.writeText(campoPix.value.trim());
-    alert("PIX copiado com sucesso!");
-  } catch (erro) {
-    const sucesso = document.execCommand("copy");
-
-    if (sucesso) {
-      alert("PIX copiado com sucesso!");
-    } else {
-      alert("Copie o código manualmente.");
-    }
-  }
-}
-
-// AVISO DE PAGAMENTO
-
-function marcarAguardando() {
-  const status = document.getElementById("paymentStatus");
-
-  status.innerText =
-    "Pedido enviado! Aguardando confirmação do pagamento.";
-
-  alert(
-    "Seu pedido está aguardando confirmação. " +
-    "Esta ação não confirma o pagamento."
-  );
-}
-
-// ENVIO DO FORMULÁRIO
-
-formulario.addEventListener("submit", async function(evento) {
-  evento.preventDefault();
-
-  if (carrinho.length === 0) {
-    alert("Seu carrinho está vazio!");
+document.addEventListener("DOMContentLoaded", function(){
+  const formulario = document.getElementById("checkoutForm");
+  formulario.addEventListener("submit", function(e){
+    e.preventDefault();
     fecharCheckout();
-    return;
-  }
-
-  if (!formulario.reportValidity()) {
-    return;
-  }
-
-  botaoEnviar.innerText = "ENVIANDO PEDIDO...";
-  botaoEnviar.disabled = true;
-
-  try {
-    const dados = new FormData(formulario);
-
-    const produtos = carrinho.map(id => {
-      return precoProdutos[id].nome;
-    });
-
-    const total = calcularTotal();
-    const pedido = "SKY-" + Date.now();
-
-    dados.append("Pedido", pedido);
-    dados.append("Produtos", produtos.join(", "));
-    dados.append("Quantidade", carrinho.length);
-    dados.append("Valor total", formatarMoeda(total));
-
-    const resposta = await fetch(FORMULARIO_URL, {
-      method: "POST",
-      body: dados,
-      headers: {
-        "Accept": "application/json"
-      }
-    });
-
-    if (!resposta.ok) {
-      throw new Error("Falha ao enviar o pedido.");
-    }
-
-    document.getElementById("paymentDescription").innerText =
-      "Pedido " + pedido + " | Total: " + formatarMoeda(total);
-
-    document.getElementById("paymentStatus").innerText =
-      "Aguardando confirmação do pagamento.";
-
-    fecharCheckout();
-
     document.getElementById("payment").style.display = "flex";
+  })
+})
 
-  } catch (erro) {
-    console.error("Erro:", erro);
-
-    alert(
-      "Não foi possível enviar seu pedido. " +
-      "Verifique sua conexão e tente novamente."
-    );
-
-  } finally {
-    botaoEnviar.innerText = "Ir para o pagamento";
-    botaoEnviar.disabled = false;
+function copiarPix(){
+  const campoPix = document.getElementById("pixCode");
+  const textoPix = campoPix.value.trim();
+  if(textoPix === ""){
+    alert("❌ Código PIX ainda não foi cadastrado!");
+    return;
   }
-});
+  navigator.clipboard.writeText(textoPix).then(()=>{
+    alert("✅ Código PIX copiado!");
+  }).catch(()=>{
+    alert("⚠️ Copie manualmente o código da caixa!");
+  })
+}
 
-// INICIALIZAÇÃO
-
-atualizarCarrinho();
+function marcarAguardando(){
+  alert("✅ Você marcou que já fez o pagamento! A nossa equipe vai analisar o seu pedido!")
+}
