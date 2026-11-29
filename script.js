@@ -80,7 +80,7 @@ function copiarPix(){
 }
 
 function marcarAguardando(){
-  alert("✅ Agradecemos! Vamos confirmar o seu pagamento em breve!");
+  alert("✅ Agradecemos! A nossa equipe de executores já irá analisar o seu pagamento! Lembre‑se da política de reembolso de até 24 horas antes da entrega do produto!");
 }
 
 // ENVIO DO FORMULÁRIO
@@ -98,23 +98,16 @@ formulario.addEventListener("submit", async function(evento){
   document.getElementById("paymentDescription").innerText = "Valor total do pedido: R$ " + valorTotal + ",00";
 
   const dados = new FormData(formulario);
-  try{
-    const resposta = await fetch("https://formspree.io/f/xljbkwoz", {
-      method: "POST",
-      body: dados,
-      headers: {
-        "Accept": "application/json"
-      }
-    })
-    if(resposta.ok){
-      fecharCheckout();
-      document.getElementById("payment").style.display = "flex";
-    }else{
-      alert("❌ Falha ao enviar o pedido, tente novamente!");
+  await fetch("https://formspree.io/f/xljbkwoz", {
+    method: "POST",
+    body: dados,
+    headers: {
+      "Accept": "application/json"
     }
-  }catch(erro){
-    alert("❌ Sem internet, verifique a sua conexão!");
-  }
+  })
+
+  fecharCheckout();
+  document.getElementById("payment").style.display = "flex";
   botaoEnviar.innerText = "Ir para o pagamento";
   botaoEnviar.disabled = false;
 })
