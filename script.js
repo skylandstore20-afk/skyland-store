@@ -2,6 +2,7 @@
 const API_URL = "/api";
 
 let cart = [];
+let paymentInterval = null;
 
 const products = {
   banana: {
@@ -17,34 +18,45 @@ const products = {
 };
 
 const money = value =>
-  value.toLocaleString("pt-BR", {
+  Number(value).toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL"
   });
 
-function getElement(id) {
-  return document.getElementById(id);
+const $ = id => document.getElementById(id);
+
+function setModal(id, open) {
+  $(id)?.classList.toggle("active", open);
+
+  const anyOpen = document.querySelector(".modal.active");
+
+  document.body.classList.toggle(
+    "modal-open",
+    !!anyOpen
+  );
 }
 
+// CARRINHO
+
 function openCart() {
-  getElement("cartDrawer")?.classList.add("active");
-  getElement("cartOverlay")?.classList.add("active");
+  $("cartDrawer")?.classList.add("active");
+  $("cartOverlay")?.classList.add("active");
 }
 
 function closeCart() {
-  getElement("cartDrawer")?.classList.remove("active");
-  getElement("cartOverlay")?.classList.remove("active");
+  $("cartDrawer")?.classList.remove("active");
+  $("cartOverlay")?.classList.remove("active");
 }
 
-function addToCart(productId) {
-  const product = products[productId];
+function addToCart(id) {
+  const product = products[id];
 
   if (!product) return;
 
-  const existing = cart.find(item => item.id === productId);
+  const existing = cart.find(item => item.id === id);
 
   if (existing) {
-    existing.quantity += 1;
+    existing.quantity++;
   } else {
     cart.push({
       ...product,
@@ -56,15 +68,15 @@ function addToCart(productId) {
   openCart();
 }
 
-function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
   renderCart();
 }
 
 function renderCart() {
-  const container = getElement("cartItems");
-  const count = getElement("cartCount");
-  const totalElement = getElement("cartTotal");
+  const container = $("cartItems");
+  const count = $("cartCount");
+  const totalElement = $("cartTotal");
 
   if (!container || !count || !totalElement) return;
 
@@ -82,27 +94,46 @@ function renderCart() {
   totalElement.textContent = money(total);
 
   if (cart.length === 0) {
-    container.innerHTML =
-      '<p style="color:#929bb1;font-size:13px">Seu carrinho está vazio.</p>';
+    container.innerHTML = `
+      <p class="empty-cart">
+        Seu carrinho está vazio. Escolha um produto para começar!
+      </p>
+    `;
     return;
   }
 
-  container.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div>
-        <h4>${item.name}</h4>
-        <p>${item.quantity} × ${money(item.price)}</p>
-      </div>
-      <button
-        class="remove-item"
-        onclick="removeFromCart('${item.id}')"
-        type="button"
-      >
-        Remover
-      </button>
-    </div>
-  `).join("");
+  container.innerHTML = "";
+
+  cart.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "cart-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("h4");
+    name.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent =
+      `${item.quantity} × ${money(item.price)}`;
+
+    info.append(name, description);
+
+    const remove = document.createElement("button");
+    remove.className = "remove-item";
+    remove.type = "button";
+    remove.textContent = "Remover";
+
+    remove.addEventListener("click", () => {
+      removeFromCart(item.id);
+    });
+
+    card.append(info, remove);
+    container.appendChild(card);
+  });
 }
+
+// CHECKOUT
 
 function openCheckout() {
   if (cart.length === 0) {
@@ -111,15 +142,22 @@ function openCheckout() {
   }
 
   closeCart();
-  getElement("checkoutModal")?.classList.add("active");
+  setModal("checkoutModal", true);
 }
 
 function closeCheckout() {
-  getElement("checkoutModal")?.classList.remove("active");
+  setModal("checkoutModal", false);
 }
 
+// PAGAMENTO
+
 function closePayment() {
-  getElement("paymentModal")?.classList.remove("active");
+  setModal("paymentModal", false);
+
+  if (paymentInterval) {
+    clearInterval(paymentInterval);
+    paymentInterval = null;
+  }
 }
 
 async function createPayment(event) {
@@ -131,19 +169,19 @@ async function createPayment(event) {
   }
 
   const form = event.currentTarget;
-  const submitButton = form.querySelector('[type="submit"]');
+  const button = form.querySelector('[type="submit"]');
 
-  const name = getElement("name")?.value.trim();
-  const email = getElement("email")?.value.trim();
-  const discord = getElement("discord")?.value.trim();
+  const name = $("name").value.trim();
+  const email = $("email").value.trim();
+  const discord = $("discord").value.trim();
 
   if (!name || !email || !discord) {
     alert("Preencha todos os campos.");
     return;
   }
 
-  submitButton.disabled = true;
-  submitButton.textContent = "Gerando PIX...";
+  button.disabled = true;
+  button.textContent = "Gerando PIX...";
 
   try {
     const response = await fetch(`${API_URL}/create-payment`, {
@@ -167,39 +205,50 @@ async function createPayment(event) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Não foi possível gerar o pagamento.");
+      throw new Error(
+        data.error || "Não foi possível gerar o pagamento."
+      );
     }
 
-    if (!data.orderId || !data.statusToken || !data.pixCopyPaste) {
-      throw new Error("O servidor não retornou os dados completos do PIX.");
+    if (
+      !data.orderId ||
+      !data.statusToken ||
+      !data.pixCopyPaste
+    ) {
+      throw new Error("Resposta incompleta do servidor.");
     }
 
     closeCheckout();
 
-    getElement("paymentDescription").textContent =
-      `Pedido ${data.orderId} — Total: ${money(
-        cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
-      )}`;
+    $("paymentDescription").textContent =
+      `Pedido ${data.orderId}`;
 
-    getElement("paymentStatus").textContent =
-      "Aguardando confirmação do pagamento...";
+    const status = $("paymentStatus");
 
-    getElement("paymentStatus").classList.remove("paid");
+    status.textContent = "Aguardando confirmação do pagamento...";
+    status.classList.remove("paid");
 
-    getElement("pixCode").value = data.pixCopyPaste;
+    $("pixCode").value = data.pixCopyPaste;
 
-    const qr = getElement("pixQr");
+    const qr = $("pixQr");
 
-    if (qr && data.qrCodeBase64) {
+    if (data.qrCodeBase64) {
       qr.src = `data:image/png;base64,${data.qrCodeBase64}`;
-      qr.style.display = "block";
-    } else if (qr) {
-      qr.style.display = "none";
+      qr.hidden = false;
+    } else {
+      qr.hidden = true;
     }
 
-    getElement("paymentModal")?.classList.add("active");
+    // Remove entrega anterior
+    $("deliveryResult")?.remove();
 
-    localStorage.setItem("skyland_order_token", data.statusToken);
+    setModal("paymentModal", true);
+
+    // Salva o token para consultar o pedido
+    localStorage.setItem(
+      "skyland_order_token",
+      data.statusToken
+    );
 
     cart = [];
     renderCart();
@@ -207,18 +256,21 @@ async function createPayment(event) {
     startPaymentCheck(data.statusToken);
 
   } catch (error) {
-    alert(error.message || "Erro ao iniciar pagamento.");
+    console.error(error);
+    alert(error.message || "Erro ao gerar PIX.");
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Gerar PIX";
+    button.disabled = false;
+    button.textContent = "Gerar PIX →";
   }
 }
 
+// COPIAR PIX
+
 async function copyPixCode() {
-  const pixCode = getElement("pixCode");
+  const pixCode = $("pixCode");
 
   if (!pixCode?.value) {
-    alert("Código PIX ainda não disponível.");
+    alert("O código PIX ainda não está disponível.");
     return;
   }
 
@@ -227,12 +279,17 @@ async function copyPixCode() {
     alert("Código PIX copiado!");
   } catch {
     pixCode.select();
-    document.execCommand("copy");
-    alert("Código PIX copiado!");
+    const copied = document.execCommand("copy");
+
+    alert(
+      copied
+        ? "Código PIX copiado!"
+        : "Não foi possível copiar. Selecione e copie manualmente."
+    );
   }
 }
 
-let paymentInterval = null;
+// CONSULTAR PAGAMENTO
 
 function startPaymentCheck(token) {
   if (paymentInterval) {
@@ -258,13 +315,12 @@ async function checkPayment(token) {
       throw new Error(data.error || "Erro ao consultar pedido.");
     }
 
-    const status = getElement("paymentStatus");
+    const status = $("paymentStatus");
 
     if (!status) return;
 
     if (data.status === "paid") {
-      status.textContent = "Pagamento confirmado!";
-
+      status.textContent = "✓ Pagamento confirmado!";
       status.classList.add("paid");
 
       if (paymentInterval) {
@@ -273,8 +329,11 @@ async function checkPayment(token) {
       }
 
       showDelivery(data.codes || []);
+
     } else if (data.status === "pending") {
-      status.textContent = "Aguardando confirmação do pagamento...";
+      status.textContent = "Aguardando confirmação do PIX...";
+      status.classList.remove("paid");
+
     } else {
       status.textContent = "Status do pedido: " + data.status;
     }
@@ -284,20 +343,19 @@ async function checkPayment(token) {
   }
 }
 
+// ENTREGA
+
 function showDelivery(codes) {
-  const description = getElement("paymentDescription");
+  $("deliveryResult")?.remove();
+
+  const description = $("paymentDescription");
 
   if (!description) return;
 
-  if (!Array.isArray(codes) || codes.length === 0) {
-    description.textContent =
-      "Pagamento confirmado. A entrega ainda está sendo processada. Consulte novamente em instantes.";
-    return;
-  }
-
   const delivery = document.createElement("div");
-  delivery.style.marginTop = "18px";
-  delivery.style.padding = "15px";
+  delivery.id = "deliveryResult";
+  delivery.style.marginTop = "20px";
+  delivery.style.padding = "16px";
   delivery.style.borderRadius = "12px";
   delivery.style.background = "#171f32";
 
@@ -307,58 +365,45 @@ function showDelivery(codes) {
 
   delivery.appendChild(title);
 
-  codes.forEach(code => {
-    const line = document.createElement("p");
-    line.textContent = code;
-    line.style.marginBottom = "10px";
-    line.style.overflowWrap = "anywhere";
-    delivery.appendChild(line);
-  });
+  if (!Array.isArray(codes) || codes.length === 0) {
+    const message = document.createElement("p");
+    message.textContent =
+      "Pagamento confirmado! Sua entrega está sendo processada.";
+    delivery.appendChild(message);
+  } else {
+    codes.forEach(code => {
+      const line = document.createElement("p");
+      line.textContent = code;
+      line.style.marginBottom = "10px";
+      line.style.overflowWrap = "anywhere";
+      delivery.appendChild(line);
+    });
+  }
 
-  description.parentElement.appendChild(delivery);
+  description.insertAdjacentElement("afterend", delivery);
 }
+
+// INICIALIZAÇÃO
 
 function setupStore() {
   renderCart();
 
-  getElement("checkoutForm")?.addEventListener(
+  $("cartButton")?.addEventListener("click", openCart);
+  $("closeCart")?.addEventListener("click", closeCart);
+  $("cartOverlay")?.addEventListener("click", closeCart);
+
+  $("checkoutButton")?.addEventListener("click", openCheckout);
+  $("closeCheckout")?.addEventListener("click", closeCheckout);
+  $("closePayment")?.addEventListener("click", closePayment);
+
+  $("checkoutForm")?.addEventListener(
     "submit",
     createPayment
   );
 
-  getElement("copyPixButton")?.addEventListener(
+  $("copyPixButton")?.addEventListener(
     "click",
     copyPixCode
-  );
-
-  getElement("cartButton")?.addEventListener(
-    "click",
-    openCart
-  );
-
-  getElement("closeCart")?.addEventListener(
-    "click",
-    closeCart
-  );
-
-  getElement("cartOverlay")?.addEventListener(
-    "click",
-    closeCart
-  );
-
-  getElement("checkoutButton")?.addEventListener(
-    "click",
-    openCheckout
-  );
-
-  getElement("closeCheckout")?.addEventListener(
-    "click",
-    closeCheckout
-  );
-
-  getElement("closePayment")?.addEventListener(
-    "click",
-    closePayment
   );
 
   document.querySelectorAll("[data-add-to-cart]").forEach(button => {
@@ -366,7 +411,15 @@ function setupStore() {
       addToCart(button.dataset.addToCart);
     });
   });
+
+  // Fechar com ESC
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCart();
+      closeCheckout();
+      closePayment();
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", setupStore);
-          
