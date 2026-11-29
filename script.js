@@ -1,7 +1,7 @@
 
 let carrinho = [];
 
-const PIX_COPIA_E_COLA = "COLE_SEU_CODIGO_PIX_AQUI";
+const PIX_COPIA_E_COLA = "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334781423463048AC7";
 
 const precoProdutos = {
   banana: { nome: "BANANA CAT HUB", valor: 20 },
