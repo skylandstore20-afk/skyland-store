@@ -139,7 +139,7 @@
   </aside>
 
   <!-- CHECKOUT MODAL -->
-  <section id="checkout" class="modal" aria-label="Finalizar compra">
+  <div id="checkout" class="modal" aria-label="Finalizar compra">
     <div class="modal-content">
       <button class="modal-close" type="button" onclick="fecharCheckout()" aria-label="Fechar checkout">✕</button>
       <span class="tag">📝 FINALIZAR COMPRA</span>
@@ -159,10 +159,10 @@
         <button id="botaoEnviar" class="primary-button full" type="submit">💳 Ir para o pagamento →</button>
       </form>
     </div>
-  </section>
+  </div>
 
-  <!-- PAGAMENTO PIX MODAL (VAI APARECER NO MEIO DA TELA!) -->
-  <section id="payment" class="modal" aria-label="Pagamento PIX">
+  <!-- PAGAMENTO PIX MODAL -->
+  <div id="payment" class="modal" aria-label="Pagamento PIX">
     <div class="modal-content">
       <button class="modal-close" type="button" onclick="fecharPagamento()" aria-label="Fechar pagamento">✕</button>
       <span class="tag">💳 PAGAMENTO VIA PIX</span>
@@ -180,7 +180,7 @@
       <button class="primary-button full" type="button" onclick="marcarAguardando()">✅ JÁ REALIZEI O PAGAMENTO!</button>
       <p class="texto-aviso-final">🚀 A entrega só será feita após a confirmação da nossa equipe!</p>
     </div>
-  </section>
+  </div>
 
   <!-- RODAPÉ -->
   <footer class="footer">
@@ -198,5 +198,4 @@
 
   <script src="script.js"></script>
 </body>
-          </html>
-          
+</html>
