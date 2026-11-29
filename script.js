@@ -1,77 +1,148 @@
+
 let carrinho = [];
-const PIX_COPIA_E_COLA = "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334795917263043CAF";
+
+const PIX_COPIA_E_COLA = "COLE_SEU_CODIGO_PIX_AQUI";
+
 const precoProdutos = {
-  banana: {nome:"BANANA CAT HUB", valor:20},
-  maru: {nome:"MARU HUB", valor:15}
+  banana: { nome: "BANANA CAT HUB", valor: 20 },
+  maru: { nome: "MARU HUB", valor: 15 }
 };
 
-function abrirCarrinho(){
+// Abrir e fechar carrinho
+function abrirCarrinho() {
   document.getElementById("cartOverlay").style.display = "block";
   document.getElementById("cartPanel").style.transform = "translateX(0)";
 }
 
-function fecharCarrinho(){
+function fecharCarrinho() {
   document.getElementById("cartOverlay").style.display = "none";
   document.getElementById("cartPanel").style.transform = "translateX(100%)";
 }
 
-function adicionarCarrinho(idProduto){
+// Produtos
+function adicionarCarrinho(idProduto) {
+  if (!precoProdutos[idProduto]) return;
+
   carrinho.push(idProduto);
   atualizarCarrinho();
   abrirCarrinho();
 }
 
-function atualizarCarrinho(){
-  document.getElementById("cartCount").innerText = carrinho.length;
-  let htmlItens = "";
+function atualizarCarrinho() {
+  const contador = document.getElementById("cartCount");
+  const itens = document.getElementById("cartItems");
+  const totalElemento = document.getElementById("cartTotal");
+
+  if (!contador || !itens || !totalElemento) return;
+
+  contador.innerText = carrinho.length;
+
   let total = 0;
-  carrinho.forEach((item)=>{
-    htmlItens += `<p>${precoProdutos[item].nome} - R$ ${precoProdutos[item].valor},00</p>`;
-    total += precoProdutos[item].valor;
-  })
-  if(carrinho.length === 0){
+  let htmlItens = "";
+
+  carrinho.forEach((item) => {
+    const produto = precoProdutos[item];
+    total += produto.valor;
+
+    htmlItens += `
+      <p>${produto.nome} - R$ ${produto.valor.toFixed(2).replace(".", ",")}</p>
+    `;
+  });
+
+  if (carrinho.length === 0) {
     htmlItens = "<p>Seu carrinho está vazio!</p>";
   }
-  document.getElementById("cartItems").innerHTML = htmlItens;
-  document.getElementById("cartTotal").innerText = `R$ ${total},00`;
+
+  itens.innerHTML = htmlItens;
+  totalElemento.innerText =
+    `R$ ${total.toFixed(2).replace(".", ",")}`;
 }
 
-function irCheckout(){
+// Checkout
+function irCheckout() {
+  if (carrinho.length === 0) {
+    alert("Adicione um produto ao carrinho primeiro!");
+    return;
+  }
+
   fecharCarrinho();
+
   document.getElementById("checkout").style.display = "flex";
 }
 
-function fecharCheckout(){
+function fecharCheckout() {
   document.getElementById("checkout").style.display = "none";
 }
 
-function fecharPagamento(){
+// Pagamento
+function fecharPagamento() {
   document.getElementById("payment").style.display = "none";
 }
 
-document.addEventListener("DOMContentLoaded", function(){
-  const formulario = document.getElementById("checkoutForm");
-  formulario.addEventListener("submit", function(e){
-    e.preventDefault();
-    fecharCheckout();
-    document.getElementById("payment").style.display = "flex";
-  })
-})
-
-function copiarPix(){
+function mostrarPagamento() {
   const campoPix = document.getElementById("pixCode");
-  const textoPix = campoPix.value.trim();
-  if(textoPix === ""){
-    alert("❌ Código PIX ainda não foi cadastrado!");
+
+  if (campoPix) {
+    campoPix.value = PIX_COPIA_E_COLA;
+  }
+
+  document.getElementById("payment").style.display = "flex";
+}
+
+// Copiar PIX
+function copiarPix() {
+  const campoPix = document.getElementById("pixCode");
+
+  if (!campoPix || !PIX_COPIA_E_COLA ||
+      PIX_COPIA_E_COLA === "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334795917263043CAF") {
+    alert("Cadastre seu código PIX no script.js primeiro!");
     return;
   }
-  navigator.clipboard.writeText(textoPix).then(()=>{
-    alert("✅ Código PIX copiado!");
-  }).catch(()=>{
-    alert("⚠️ Copie manualmente o código da caixa!");
-  })
+
+  campoPix.value = PIX_COPIA_E_COLA;
+  campoPix.select();
+  campoPix.setSelectionRange(0, 99999);
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(PIX_COPIA_E_COLA)
+      .then(() => alert("Código PIX copiado!"))
+      .catch(() => alert("Copie o código manualmente da caixa."));
+  } else {
+    try {
+      document.execCommand("copy");
+      alert("Código PIX copiado!");
+    } catch (erro) {
+      alert("Copie o código manualmente da caixa.");
+    }
+  }
 }
 
-function marcarAguardando(){
-  alert("✅ Você marcou que já fez o pagamento! A nossa equipe vai analisar o seu pedido!")
+// Marcar pagamento como realizado
+function marcarAguardando() {
+  alert(
+    "Seu aviso foi registrado nesta página. " +
+    "A equipe ainda precisa conferir o recebimento do PIX."
+  );
 }
+
+// Inicialização
+document.addEventListener("DOMContentLoaded", function() {
+  atualizarCarrinho();
+
+  const campoPix = document.getElementById("pixCode");
+
+  if (campoPix) {
+    campoPix.value = PIX_COPIA_E_COLA;
+  }
+
+  const formulario = document.getElementById("checkoutForm");
+
+  if (formulario) {
+    formulario.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      fecharCheckout();
+      mostrarPagamento();
+    });
+  }
+});
