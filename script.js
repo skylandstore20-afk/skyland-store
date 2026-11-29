@@ -12,20 +12,18 @@ const produtos = {
   }
 };
 
-// FUNÇÃO ADICIONAR AO CARRINHO
 function adicionarCarrinho(idProduto) {
   carrinho.push(produtos[idProduto]);
   atualizarCarrinho();
   abrirCarrinho();
+  mostrarEtapa('carrinho');
 }
 
-// FUNÇÃO REMOVER ITEM DO CARRINHO
 function removerItem(indice) {
   carrinho.splice(indice, 1);
   atualizarCarrinho();
 }
 
-// ATUALIZAR CARRINHO COMPLETO
 function atualizarCarrinho() {
   let textoItens = "";
   let valorTotal = 0;
@@ -49,46 +47,54 @@ function atualizarCarrinho() {
   document.getElementById("cartCount").innerText = carrinho.length;
 }
 
-// ABRIR CARRINHO
 function abrirCarrinho(){
   document.getElementById("cartOverlay").style.display = "block";
   document.getElementById("cartPanel").classList.add("aberto");
 }
 
-// FECHAR CARRINHO
 function fecharCarrinho(){
   document.getElementById("cartOverlay").style.display = "none";
   document.getElementById("cartPanel").classList.remove("aberto");
 }
 
-// ABRIR CHECKOUT
+function mostrarEtapa(etapa){
+  document.getElementById('etapaCarrinho').style.display = 'none';
+  document.getElementById('etapaCheckout').style.display = 'none';
+  document.getElementById('etapaPix').style.display = 'none';
+
+  if(etapa === 'carrinho'){
+    document.getElementById('etapaCarrinho').style.display = 'block';
+    document.getElementById('tituloCarrinho').innerText = "🛒 Meu carrinho";
+  }else if(etapa === 'checkout'){
+    document.getElementById('etapaCheckout').style.display = 'block';
+    document.getElementById('tituloCarrinho').innerText = "📝 Finalizar compra";
+  }else if(etapa === 'pix'){
+    document.getElementById('etapaPix').style.display = 'block';
+    document.getElementById('tituloCarrinho').innerText = "💳 Pagamento PIX";
+  }
+}
+
 function irCheckout(){
   if(carrinho.length === 0){
     alert("Adicione algum produto primeiro!");
     return;
   }
-  fecharCarrinho();
-  document.getElementById("checkout").classList.add("active");
+  mostrarEtapa('checkout');
 }
 
-// FECHAR CHECKOUT
-function fecharCheckout(){
-  document.getElementById("checkout").classList.remove("active");
+function voltarParaCarrinho(){
+  mostrarEtapa('carrinho');
 }
 
-// FECHAR PAGAMENTO
-function fecharPagamento(){
-  document.getElementById("payment").classList.remove("active");
+function voltarParaCheckout(){
+  mostrarEtapa('checkout');
 }
 
-// FORMULÁRIO DE CHECKOUT
 document.getElementById("checkoutForm").addEventListener("submit", function(e){
   e.preventDefault();
-  fecharCheckout();
-  document.getElementById("payment").classList.add("active");
+  mostrarEtapa('pix');
 });
 
-// COPIAR O CÓDIGO PIX
 function copiarPix(){
   const codigoPix = document.getElementById("pixCode");
   codigoPix.select();
@@ -96,32 +102,13 @@ function copiarPix(){
   alert("✅ Código PIX copiado com sucesso!");
 }
 
-// MENSAGEM APÓS CLICAR JÁ FIZ O PAGAMENTO
 function marcarAguardando(){
   alert("✅ Pedido enviado! Aguarde a nossa confirmação do pagamento!");
   carrinho = [];
   atualizarCarrinho();
-  fecharPagamento();
+  fecharCarrinho();
 }
 
-// ANIMAÇÕES DE ROLAGEM
 document.addEventListener("DOMContentLoaded", () => {
-  const elementos = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    elementos.forEach(elemento => {
-      observer.observe(elemento);
-    });
-  } else {
-    elementos.forEach(elemento => {
-      elemento.classList.add("visible");
-    });
-  }
+  atualizarCarrinho();
 });
