@@ -1,6 +1,3 @@
-/* ==============================
-   ✨ SKYLAND STORE — STYLE FINAL
-============================== */
 * {
   margin: 0;
   padding: 0;
@@ -33,7 +30,6 @@ button, input, textarea {
 button {
   cursor: pointer;
 }
-/* HEADER */
 .header {
   position: sticky;
   top: 0;
@@ -86,7 +82,6 @@ button {
   transform: translateY(-2px);
   box-shadow:0 0 25px rgba(139,92,246,.55);
 }
-/* BOTÕES */
 .primary-button {
   display:block;
   width: fit-content;
@@ -112,7 +107,6 @@ button {
 .primary-button:active {
   transform: scale(0.97);
 }
-/* TAG */
 .tag {
   display:inline-block;
   background:rgba(139,92,246,0.15);
@@ -123,7 +117,6 @@ button {
   font-size:13px;
   margin-bottom:15px;
 }
-/* HERO */
 .hero {
   padding:90px 7%;
   text-align:center;
@@ -165,7 +158,6 @@ button {
   font-size:14px;
   color:var(--muted);
 }
-/* SEÇÕES */
 .products-section, .terms-section, .support-section {
   padding:65px 6%;
 }
@@ -179,7 +171,6 @@ button {
 .section-heading p {
   color:var(--muted);
 }
-/* PRODUTOS */
 .products-grid {
   display:grid;
   grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
@@ -236,7 +227,6 @@ button {
   color:var(--blue);
   font-size:22px;
 }
-/* TERMOS */
 .terms-box {
   max-width:650px;
   margin:0 auto;
@@ -255,7 +245,6 @@ button {
   color:var(--muted);
   line-height:1.6;
 }
-/* SUPORTE */
 .support-box {
   max-width:650px;
   margin:0 auto;
@@ -274,7 +263,6 @@ button {
   line-height:1.6;
   margin:15px 0 25px;
 }
-/* CARRINHO */
 .overlay {
   display:none;
   position:fixed;
@@ -308,159 +296,3 @@ button {
   align-items:center;
   margin-bottom:25px;
 }
-.cart-header button {
-  background:#25304b;
-  border:none;
-  color:white;
-  padding:7px 11px;
-  border-radius:7px;
-}
-.cart-items {
-  color: var(--muted);
-}
-.cart-footer {
-  margin-top:30px;
-}
-.cart-total {
-  display:flex;
-  justify-content:space-between;
-  padding:15px 0;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  margin-bottom:15px;
-}
-.cart-total strong {
-  color:var(--blue);
-  font-size:22px;
-}
-/* MODAIS (AQUI ESTÁ O SEGREDO! ELES FICAM FIXOS NO MEIO DA TELA!) */
-.modal {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 1100 !important;
-  display: none !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 20px !important;
-  background: rgba(0, 0, 0, 0.78) !important;
-  backdrop-filter: blur(6px) !important;
-}
-.modal.active {
-  display: flex !important;
-}
-.modal-content {
-  width: min(450px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  padding:25px;
-  border-radius:16px;
-  background:#111a30;
-  border:1px solid var(--border);
-  box-shadow:0 0 35px rgba(139,92,246,.2);
-  position:relative;
-}
-.modal-close {
-  position:absolute;
-  top:15px;
-  right:15px;
-  background:#25304b;
-  border:none;
-  color:white;
-  padding:7px 11px;
-  border-radius:7px;
-}
-/* AVISOS */
-.aviso-pix {
-  background: rgba(255,184,77,0.12);
-  border: 1px solid var(--aviso);
-  border-radius: 10px;
-  padding:15px;
-  margin:15px 0;
-}
-.pix-box {
-  background: var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  margin:20px 0;
-}
-.payment-status {
-  text-align:center;
-  color:var(--purple);
-  font-weight:bold;
-  margin:15px 0;
-}
-.texto-aviso-final {
-  text-align:center;
-  color:var(--muted);
-  margin-top:12px;
-}
-/* FORMULÁRIO */
-input, textarea {
-  width:100%;
-  padding:13px;
-  margin:9px 0;
-  color:white;
-  background:#080f20;
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
-}
-input:focus, textarea:focus {
-  border-color:var(--purple);
-  box-shadow:0 0 12px rgba(139,92,246,.2);
-}
-.terms-checkbox {
-  display:block;
-  margin:15px 0 25px;
-  color:var(--muted);
-  font-size:14px;
-}
-/* RODAPÉ */
-.footer {
-  padding:30px 6%;
-  text-align:center;
-  background:#070a13;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-}
-.footer-links {
-  display:flex;
-  justify-content:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-.footer-links a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:14px;
-}
-.footer-links a:hover {
-  color:var(--purple);
-}
-/* CELULAR */
-@media (max-width: 768px) {
-  .header-content {
-    flex-direction: column;
-  }
-  .nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .hero {
-    padding: 65px 6%;
-  }
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-  .product-info h3 {
-    font-size: 15px;
-  }
-}
-@media (max-width: 380px) {
-  .products-grid {
-    grid-template-columns: 1fr;
-  }
-   }
