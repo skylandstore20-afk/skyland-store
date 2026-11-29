@@ -1,148 +1,155 @@
+// SKYLAND STORE — carrinho, checkout e PIX
+// Para trocar o PIX, edite somente o texto entre aspas nesta linha:
+const PIX_COPIA_E_COLA = "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr38452333472714056304C9A4";
 
-let carrinho = [];
-
-const PIX_COPIA_E_COLA = "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334781423463048AC7";
-
-const precoProdutos = {
-  banana: { nome: "BANANA CAT HUB", valor: 20 },
-  maru: { nome: "MARU HUB", valor: 15 }
+const produtos = {
+  banana: { nome: "BANANA CAT HUB", preco: 20.00 },
+  maru: { nome: "MARU HUB", preco: 15.00 }
 };
 
-// Abrir e fechar carrinho
-function abrirCarrinho() {
-  document.getElementById("cartOverlay").style.display = "block";
-  document.getElementById("cartPanel").style.transform = "translateX(0)";
+let carrinho = {};
+
+const porId = id => document.getElementById(id);
+const formatarMoeda = valor => valor.toLocaleString("pt-BR", {
+  style: "currency", currency: "BRL"
+});
+
+function totalCarrinho() {
+  return Object.entries(carrinho).reduce((total, [id, qtd]) =>
+    total + produtos[id].preco * qtd, 0);
 }
 
-function fecharCarrinho() {
-  document.getElementById("cartOverlay").style.display = "none";
-  document.getElementById("cartPanel").style.transform = "translateX(100%)";
+function resumoPedido() {
+  const linhas = Object.entries(carrinho).map(([id, qtd]) =>
+    `${produtos[id].nome} × ${qtd}: ${formatarMoeda(produtos[id].preco * qtd)}`
+  );
+  return linhas.join("<br>") +
+    `<br><strong>Total: ${formatarMoeda(totalCarrinho())}</strong>`;
 }
 
-// Produtos
-function adicionarCarrinho(idProduto) {
-  if (!precoProdutos[idProduto]) return;
+function atualizarCarrinho() {
+  const itens = porId("cartItems");
+  const quantidade = Object.values(carrinho).reduce((a, b) => a + b, 0);
+  porId("cartCount").textContent = quantidade;
+  porId("cartTotal").textContent = formatarMoeda(totalCarrinho());
 
-  carrinho.push(idProduto);
+  const entradas = Object.entries(carrinho);
+  if (!entradas.length) {
+    itens.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+    return;
+  }
+
+  itens.innerHTML = entradas.map(([id, qtd]) => {
+    const produto = produtos[id];
+    return `<div class="cart-item">
+      <div>
+        <strong>${produto.nome}</strong>
+        <small>${formatarMoeda(produto.preco)} cada</small>
+        <div class="quantity-controls">
+          <button onclick="alterarQuantidade('${id}', -1)" aria-label="Diminuir">−</button>
+          <span>${qtd}</span>
+          <button onclick="alterarQuantidade('${id}', 1)" aria-label="Aumentar">+</button>
+          <button class="remove-button" onclick="removerProduto('${id}')">Remover</button>
+        </div>
+      </div>
+      <strong>${formatarMoeda(produto.preco * qtd)}</strong>
+    </div>`;
+  }).join("");
+}
+
+function adicionarCarrinho(id) {
+  if (!produtos[id]) return;
+  carrinho[id] = (carrinho[id] || 0) + 1;
   atualizarCarrinho();
   abrirCarrinho();
 }
 
-function atualizarCarrinho() {
-  const contador = document.getElementById("cartCount");
-  const itens = document.getElementById("cartItems");
-  const totalElemento = document.getElementById("cartTotal");
-
-  if (!contador || !itens || !totalElemento) return;
-
-  contador.innerText = carrinho.length;
-
-  let total = 0;
-  let htmlItens = "";
-
-  carrinho.forEach((item) => {
-    const produto = precoProdutos[item];
-    total += produto.valor;
-
-    htmlItens += `
-      <p>${produto.nome} - R$ ${produto.valor.toFixed(2).replace(".", ",")}</p>
-    `;
-  });
-
-  if (carrinho.length === 0) {
-    htmlItens = "<p>Seu carrinho está vazio!</p>";
-  }
-
-  itens.innerHTML = htmlItens;
-  totalElemento.innerText =
-    `R$ ${total.toFixed(2).replace(".", ",")}`;
+function alterarQuantidade(id, delta) {
+  if (!carrinho[id]) return;
+  carrinho[id] += delta;
+  if (carrinho[id] <= 0) delete carrinho[id];
+  atualizarCarrinho();
 }
 
-// Checkout
+function removerProduto(id) {
+  delete carrinho[id];
+  atualizarCarrinho();
+}
+
+function abrirCarrinho() {
+  porId("cartOverlay").style.display = "block";
+  porId("cartPanel").classList.add("open");
+}
+
+function fecharCarrinho() {
+  porId("cartOverlay").style.display = "none";
+  porId("cartPanel").classList.remove("open");
+}
+
 function irCheckout() {
-  if (carrinho.length === 0) {
-    alert("Adicione um produto ao carrinho primeiro!");
+  if (!Object.keys(carrinho).length) {
+    alert("Adicione pelo menos um produto ao carrinho.");
     return;
   }
-
   fecharCarrinho();
-
-  document.getElementById("checkout").style.display = "flex";
+  porId("checkoutSummary").innerHTML = resumoPedido();
+  porId("checkout").style.display = "flex";
 }
 
 function fecharCheckout() {
-  document.getElementById("checkout").style.display = "none";
-}
-
-// Pagamento
-function fecharPagamento() {
-  document.getElementById("payment").style.display = "none";
+  porId("checkout").style.display = "none";
 }
 
 function mostrarPagamento() {
-  const campoPix = document.getElementById("pixCode");
-
-  if (campoPix) {
-    campoPix.value = PIX_COPIA_E_COLA;
+  const nome = porId("customerName").value.trim();
+  if (!nome) {
+    alert("Digite seu nome para identificar o pedido.");
+    porId("customerName").focus();
+    return;
   }
-
-  document.getElementById("payment").style.display = "flex";
-}
-
-// Copiar PIX
-function copiarPix() {
-  const campoPix = document.getElementById("pixCode");
-
-  if (!campoPix || !PIX_COPIA_E_COLA ||
-      PIX_COPIA_E_COLA === "00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334795917263043CAF") {
-    alert("Cadastre seu código PIX no script.js primeiro!");
+  if (!PIX_COPIA_E_COLA || PIX_COPIA_E_COLA.includes("COLE_SEU")) {
+    alert("O código PIX ainda não foi configurado no script.js.");
     return;
   }
 
-  campoPix.value = PIX_COPIA_E_COLA;
-  campoPix.select();
-  campoPix.setSelectionRange(0, 99999);
+  const nomeSeguro = nome.replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  porId("paymentSummary").innerHTML =
+    `Pedido de: ${nomeSeguro}<br>${resumoPedido()}`;
 
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(PIX_COPIA_E_COLA)
-      .then(() => alert("Código PIX copiado!"))
-      .catch(() => alert("Copie o código manualmente da caixa."));
-  } else {
-    try {
-      document.execCommand("copy");
-      alert("Código PIX copiado!");
-    } catch (erro) {
-      alert("Copie o código manualmente da caixa.");
+  porId("pixCode").value = PIX_COPIA_E_COLA;
+  porId("paymentStatus").textContent = "";
+  fecharCheckout();
+  porId("payment").style.display = "flex";
+}
+
+function fecharPagamento() {
+  porId("payment").style.display = "none";
+}
+
+async function copiarPix() {
+  const campo = porId("pixCode");
+  const status = porId("paymentStatus");
+  campo.value = PIX_COPIA_E_COLA;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(PIX_COPIA_E_COLA);
+    } else {
+      campo.focus();
+      campo.select();
+      campo.setSelectionRange(0, campo.value.length);
+      if (!document.execCommand("copy")) throw new Error("Falha ao copiar");
     }
+    status.textContent = "PIX copiado! Confira o recebedor e o valor no app do banco.";
+  } catch (erro) {
+    campo.focus();
+    campo.select();
+    status.textContent = "Não foi possível copiar automaticamente. Pressione e segure o código e escolha Copiar.";
   }
 }
 
-// Marcar pagamento como realizado
-function marcarAguardando() {
-  alert(
-    "Seu aviso foi registrado nesta página. " +
-    "A equipe ainda precisa conferir o recebimento do PIX."
-  );
-}
-
-// Inicialização
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", () => {
   atualizarCarrinho();
-
-  const campoPix = document.getElementById("pixCode");
-
-  if (campoPix) {
-    campoPix.value = PIX_COPIA_E_COLA;
-  }
-
-  const formulario = document.getElementById("checkoutForm");
-
-  if (formulario) {
-    formulario.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      fecharCheckout();
-      mostrarPagamento();
-    });
-  }
+  porId("pixCode").value = PIX_COPIA_E_COLA;
 });
