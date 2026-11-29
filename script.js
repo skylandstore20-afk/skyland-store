@@ -224,12 +224,30 @@ function fecharPagamento() {
 }
 
 // COPIAR PIX
-
 async function copiarPix() {
+  const campoPix = document.getElementById("pixCode");
 
-  const campoPix = document.getElementById("");
+  if (!campoPix || !campoPix.value.trim()) {
+    alert("Código PIX não encontrado!");
+    return;
+  }
 
-  if (!campoPix.value.trim()) {
+  campoPix.focus();
+  campoPix.select();
+
+  try {
+    await navigator.clipboard.writeText(campoPix.value.trim());
+    alert("PIX copiado com sucesso!");
+  } catch (erro) {
+    const sucesso = document.execCommand("copy");
+
+    if (sucesso) {
+      alert("PIX copiado com sucesso!");
+    } else {
+      alert("Copie o código manualmente.");
+    }
+  }
+}
 
     alert("O código PIX ainda não foi configurado!");
 
@@ -385,17 +403,4 @@ atualizarCarrinho();
 
 
 
-function copiarPix(){
-  const campoPix = document.getElementById("00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr384523334737361563040C04");
-  const textoPix = campoPix.value.trim();
-  if(textoPix === ""){
-    alert("❌ Código PIX não foi cadastrado ainda!");
-    return;
-  }
-  navigator.clipboard.writeText(textoPix).then(()=>{
-    alert("✅ Código PIX copiado com sucesso!");
-  }).catch(()=>{
-    alert("⚠️ Se não copiou automaticamente, copie manualmente o código da caixa!");
-  })
-}
 
