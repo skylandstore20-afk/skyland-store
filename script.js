@@ -352,8 +352,7 @@ formulario.addEventListener("submit", async function(evento) {
     document.getElementById("paymentStatus").innerText =
       "Aguardando confirmação do pagamento.";
 
-    document.getElementById("pixCode").value =
-      PIX_COPIA_E_COLA;
+
 
     // ABRIR PAGAMENTO
 
