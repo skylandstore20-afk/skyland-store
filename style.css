@@ -30,7 +30,7 @@ a {
   color:#b37bff;
 }
 .nav a{
-  margin:0 12px;
+  margin:0 8px;
   color:#bbbbbb;
   transition: color 0.3s ease;
 }
@@ -117,10 +117,15 @@ a {
   align-items:center;
   margin-top:20px;
 }
-.notice{
+.terms-section, .support-section{
   padding:40px 24px;
   max-width:1200px;
   margin:0 auto;
+}
+.terms-box, .support-box{
+  background:#13182b;
+  padding:24px;
+  border-radius:16px;
 }
 .overlay{
   position:fixed;
@@ -161,46 +166,5 @@ a {
   max-width:500px;
   background:#13182b;
   padding:24px;
-  border-radius:16px;
-  animation: popUp 0.4s ease;
-}
-.modal-close{
-  float:right;
-  background:none;
-  border:none;
-  color:white;
-  font-size:22px;
-}
-input, textarea{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:none;
-  margin:8px 0 16px;
-}
-.footer{
-  text-align:center;
-  padding:30px;
-}
-
-/* ANIMAÇÕES */
-@keyframes fadeIn{
-  from{opacity:0; transform:translateY(15px)}
-  to{opacity:1; transform:translateY(0)}
-}
-@keyframes popUp{
-  from{opacity:0; transform:scale(0.9)}
-  to{opacity:1; transform:scale(1)}
-}
-
-@media(min-width:768px){
-  .product-card{
-    display:flex;
-  }
-  .product-image{
-    width:50%;
-  }
-  .product-info{
-    width:50%;
-  }
-}
+  border-radius
+  
