@@ -18,7 +18,8 @@
       <nav class="nav">
         <a href="#inicio">Início</a>
         <a href="#produtos">Produtos</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#termos">Termos</a>
+        <a href="#suporte">Suporte</a>
       </nav>
 
       <button class="cart-button" onclick="abrirCarrinho()">
@@ -71,7 +72,7 @@
             <h3>BANANA CAT HUB</h3>
 
             <p class="product-description">
-              Produto digital com entrega 100% automática.
+              Produto digital com entrega após confirmação do pagamento.
             </p>
 
             <div class="product-bottom">
@@ -96,7 +97,7 @@
             <h3>MARU HUB</h3>
 
             <p class="product-description">
-              Produto digital com entrega imediata após o pagamento.
+              Produto digital com entrega após confirmação do pagamento.
             </p>
 
             <div class="product-bottom">
@@ -114,14 +115,34 @@
       </div>
     </section>
 
-    <!-- AVISO -->
-    <section class="notice" id="sobre">
-      <h2>📦 Como funciona a compra?</h2>
-      <p>
-        Escolha seu produto, informe seus dados e realize o pagamento
-        via PIX. A entrega é feita depois da confirmação do pagamento,
-        mande seu nome de usuário do discord para sabermos quem é você!
-      </p>
+    <!-- TERMOS E POLÍTICA DE REEMBOLSO -->
+    <section class="terms-section" id="termos">
+      <div class="section-heading">
+        <span class="tag">📜 TERMOS DE SERVIÇO & REEMBOLSO</span>
+        <h2>Regras da SkyLand Store</h2>
+      </div>
+      <div class="terms-box">
+        <h3>✅ Política de Reembolso (até 24 horas)</h3>
+        <p>Você pode solicitar o reembolso em até 24 HORAS APÓS a compra, SOMENTE SE AINDA NÃO TIVERMOS FEITO A ENTREGA DO PRODUTO DIGITAL! Após o envio do script NÃO SERÁ MAIS POSSÍVEL solicitar reembolso, pois se trata de um produto digital já entregue!</p>
+        <br>
+        <h3>✅ Termos gerais</h3>
+        <p>Ao finalizar a compra você concorda com todos os nossos termos. Não compartilhe o produto comprado com outras pessoas, pois isso irá resultar no cancelamento da sua licença sem reembolso!</p>
+        <br>
+        <h3>✅ Como solicitar reembolso?</h3>
+        <p>Entre em contato com o nosso suporte pelo Discord, envie o comprovante de pagamento e o número do seu pedido para que os nossos executores analisem a sua solicitação!</p>
+      </div>
+    </section>
+
+    <!-- SUPORTE / EXECUTORES -->
+    <section class="support-section" id="suporte">
+      <div class="section-heading">
+        <span class="tag">💬 SUPORTE DA SKYLAND</span>
+        <h2>Nossa equipe de executores</h2>
+      </div>
+      <div class="support-box">
+        <p>Nossa equipe de executores trabalha para analisar os pedidos, confirmar pagamentos, liberar os produtos e analisar os pedidos de reembolso dentro do prazo de 24 horas!</p>
+        <a class="primary-button" href="https://discord.com" target="_blank">Entrar em contato no Discord</a>
+      </div>
     </section>
 
   </main>
@@ -198,6 +219,11 @@
           placeholder="Seu usuário do Discord"
           required>
 
+        <label>
+          <input type="checkbox" id="aceitarTermos" required>
+          Eu li e aceito os termos de serviço e a política de reembolso!
+        </label>
+
         <button id="botaoEnviar"
           class="primary-button full"
           type="submit">
@@ -231,7 +257,7 @@
         <textarea
           id="pixCode"
           readonly
-          placeholder="COLE AQUI O SEU CÓDIGO PIX CÓPIA E COLA">
+          placeholder="00020126580014br.gov.bcb.pix01361d0731dc-1185-491f-a150-0f6b5464c1cd5204000053039865802BR5917Joao Pedro Araujo6009Sao Paulo62240520daqr3845233347742425630465A5">
         </textarea>
 
         <button
@@ -254,7 +280,7 @@
       </button>
 
       <p class="payment-warning">
-        Atenção: Aguardamos a confirmação do pagamento! Assim que cair na conta eu já te envio o seu produto! ✨
+        Atenção: Aguardamos a confirmação do pagamento! A nossa equipe de executores irá analisar o seu pedido! Lembre‑se da nossa política de reembolso de até 24h SOMENTE antes da entrega do produto! ✨
       </p>
 
     </div>
@@ -271,4 +297,5 @@
   <script src="script.js"></script>
 
 </body>
-</html>
+                                            </html>
+                                            
